@@ -13,7 +13,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Lucide Icons مع مصدر بديل عند تعذر الاتصال -->
+    <!-- Lucide Icons مع مصدر بديل -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/lucide@latest';"></script>
 
     <script>
@@ -31,7 +31,6 @@
 
     <style>
         :root {
-            /* الوضع النهاري الكريمي-الذهبي (Cream-Gold Light Theme) */
             --bg-main: #f9f7f2;
             --bg-secondary: #f1ede2;
             --bg-card: #ffffff;
@@ -50,7 +49,6 @@
         }
 
         html.dark {
-            /* الوضع الليلي الزيتوني-الذهبي (Olive-Gold Dark Theme) */
             --bg-main: #0f1410;
             --bg-secondary: #161d17;
             --bg-card: #1e271f;
@@ -126,72 +124,31 @@
             cursor: not-allowed;
         }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(212, 175, 55, 0.3);
-            border-radius: 9999px;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 9999px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         @keyframes fadeSlideUp {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-panel {
-            animation: fadeSlideUp 0.25s ease-out forwards;
-        }
+        .animate-panel { animation: fadeSlideUp 0.25s ease-out forwards; }
 
         @media print {
-            body {
-                background: #ffffff !important;
-                color: #000000 !important;
-                background-image: none !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            #print-report-container {
-                display: block !important;
-                position: static !important;
-                width: 100% !important;
-                background: #ffffff !important;
-                color: #000000 !important;
-            }
-            table {
-                width: 100% !important;
-                border-collapse: collapse !important;
-            }
-            th, td {
-                border: 1px solid #333 !important;
-                padding: 6px 8px !important;
-                text-align: right !important;
-                font-size: 11px !important;
-            }
-            th {
-                background-color: #f0f0f0 !important;
-                font-weight: bold !important;
-            }
+            body { background: #ffffff !important; color: #000000 !important; background-image: none !important; }
+            .no-print { display: none !important; }
+            #print-report-container { display: block !important; position: static !important; width: 100% !important; background: #ffffff !important; color: #000000 !important; }
+            table { width: 100% !important; border-collapse: collapse !important; }
+            th, td { border: 1px solid #333 !important; padding: 6px 8px !important; text-align: right !important; font-size: 11px !important; }
+            th { background-color: #f0f0f0 !important; font-weight: bold !important; }
         }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30">
 
-    <!-- ========================================================= -->
-    <!-- شاشة التحميل السحابي (Cloud Splash Screen)                 -->
-    <!-- ========================================================= -->
+    <!-- شاشة التحميل السحابي -->
     <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 transition-opacity duration-300 no-print" style="background-color: var(--bg-main);">
         <div class="relative w-24 h-24 rounded-full flex items-center justify-center mb-4 border-2 border-amber-500/40 bg-amber-500/10 shadow-xl">
             <div class="absolute inset-0 rounded-full border-2 border-t-amber-400 border-r-transparent border-b-emerald-500 border-l-transparent animate-spin"></div>
@@ -201,9 +158,7 @@
         <p class="text-xs font-medium" style="color: var(--text-secondary);">جارٍ الاتصال بقاعدة البيانات السحابية (mohamed-sh-86378)...</p>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- تنبيه خطأ إعدادات Firebase (يظهر فقط إذا لم تُفعّل الخدمة) -->
-    <!-- ========================================================= -->
+    <!-- تنبيه خطأ إعدادات Firebase -->
     <div id="firebase-setup-alert" class="hidden max-w-3xl mx-auto mt-4 px-4 no-print">
         <div class="rounded-2xl bg-rose-950/90 border border-rose-500/50 text-rose-100 p-4 text-xs space-y-2 shadow-lg">
             <div class="flex items-center gap-2 font-black text-sm text-rose-300">
@@ -214,13 +169,9 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- الشريط العلوي الدائم (Persistent Top Header)               -->
-    <!-- ========================================================= -->
+    <!-- الشريط العلوي الدائم -->
     <header class="sticky top-0 z-40 backdrop-blur-md border-b px-3 sm:px-6 py-2.5 no-print" style="background-color: color-mix(in srgb, var(--bg-main) 92%, transparent); border-color: var(--border-gold);">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            
-            <!-- الشعار واسم الموقع وحالة السحابة -->
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-2xl p-0.5 bg-gradient-to-tr from-amber-500 via-emerald-500 to-amber-300 shadow-md shrink-0">
                     <div class="w-full h-full rounded-[14px] flex items-center justify-center" style="background-color: var(--bg-card);">
@@ -230,7 +181,6 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-1.5">
                         <h1 id="header-site-title" class="text-sm sm:text-base font-black leading-tight">لجنة المخيم والحي</h1>
-                        <!-- شارة حالة الاتصال السحابي -->
                         <span id="cloud-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30">
                             <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                             <span id="cloud-status-text">جارٍ الربط...</span>
@@ -240,19 +190,16 @@
                 </div>
             </div>
 
-            <!-- أزرار التنقل السريع -->
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <button onclick="switchMainView('family-auth')" id="nav-btn-family" class="px-3 py-2 rounded-xl theme-card-inner hover:border-amber-400 text-xs font-extrabold flex items-center gap-1.5 transition">
                     <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i>
                     <span class="hidden sm:inline">بوابة العائلات</span>
                 </button>
-
                 <button onclick="openSuperAdminEntry()" id="nav-btn-admin" class="px-3.5 py-2 rounded-xl btn-gold text-xs flex items-center gap-1.5">
                     <i data-lucide="crown" class="w-3.5 h-3.5"></i>
                     <span>لوحة المدير العام</span>
                 </button>
-
-                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl theme-card-inner flex items-center justify-center text-amber-400 hover:border-amber-400 transition" title="تبديل المظهر الليلي / النهاري">
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl theme-card-inner flex items-center justify-center text-amber-400 hover:border-amber-400 transition" title="تبديل المظهر">
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
                     <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-amber-600"></i>
                 </button>
@@ -260,9 +207,7 @@
         </div>
     </header>
 
-    <!-- ========================================================= -->
-    <!-- شريط الإعلانات الرسمي (Urgent Announcement Ticker)         -->
-    <!-- ========================================================= -->
+    <!-- شريط الإعلانات الرسمي -->
     <div id="global-announcement-banner" class="hidden border-b px-4 py-2.5 text-xs no-print" style="background: linear-gradient(90deg, rgba(212,175,55,0.16), rgba(22,163,74,0.14)); border-color: var(--border-strong);">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">
@@ -273,18 +218,14 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- شاشة وضع الصيانة للزوار (Maintenance Mode Screen)          -->
-    <!-- ========================================================= -->
+    <!-- شاشة وضع الصيانة -->
     <div id="maintenance-screen" class="hidden max-w-lg mx-auto my-12 px-4 text-center space-y-5 animate-panel no-print">
         <div class="theme-card rounded-3xl p-8 space-y-4">
             <div class="w-20 h-20 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
                 <i data-lucide="wrench" class="w-10 h-10"></i>
             </div>
             <h2 class="text-2xl font-black">الموقع في وضع الصيانة والتحديث</h2>
-            <p id="maintenance-message-display" class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-                تقوم إدارة اللجنة حالياً بتحديث البيانات وتدقيق الكشوفات، يرجى العودة لاحقاً.
-            </p>
+            <p id="maintenance-message-display" class="text-sm leading-relaxed" style="color: var(--text-secondary);">تقوم إدارة اللجنة حالياً بتحديث البيانات وتدقيق الكشوفات، يرجى العودة لاحقاً.</p>
             <div class="pt-2">
                 <button onclick="openSuperAdminEntry()" class="px-5 py-2.5 rounded-xl btn-gold text-xs inline-flex items-center gap-2">
                     <i data-lucide="crown" class="w-4 h-4"></i>
@@ -294,12 +235,8 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- 1. شاشة بوابة العائلات: تسجيل الدخول والتسجيل             -->
-    <!-- ========================================================= -->
+    <!-- 1. شاشة بوابة العائلات -->
     <div id="family-auth-view" class="max-w-lg mx-auto py-6 px-4 space-y-5 animate-panel no-print">
-        
-        <!-- بطاقة الهوية والموقع -->
         <div class="text-center space-y-2">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-bold">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -312,7 +249,6 @@
             </p>
         </div>
 
-        <!-- بطاقة تسجيل الدخول برقم الهوية وكلمة المرور -->
         <div class="theme-card rounded-3xl p-6 sm:p-7 space-y-5">
             <div class="text-center space-y-1">
                 <h3 class="text-xl font-extrabold">الدخول إلى ملف العائلة</h3>
@@ -364,7 +300,6 @@
                 <div class="flex-grow border-t" style="border-color: var(--border-gold);"></div>
             </div>
 
-            <!-- زر تسجيل كعائلة جديدة -->
             <div id="register-action-wrapper">
                 <button type="button" onclick="openRegisterModal()" class="w-full py-3 rounded-xl theme-card-inner hover:border-amber-400/60 font-bold text-sm flex items-center justify-center gap-2 transition">
                     <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>
@@ -373,7 +308,6 @@
             </div>
         </div>
 
-        <!-- بطاقة موقع اللجنة الجغرافي والتواصل -->
         <div class="theme-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -393,17 +327,11 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- 2. واجهة بوابة العائلة بعد الدخول (Family Dashboard View)  -->
-    <!-- ========================================================= -->
+    <!-- 2. واجهة بوابة العائلة بعد الدخول -->
     <div id="family-dashboard-view" class="hidden max-w-lg mx-auto py-4 px-4 pb-16 space-y-4 animate-panel no-print">
-        
-        <!-- شريط حالة حساب العائلة وخروج -->
         <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-                <span id="fam-approval-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                    حساب معتمد ✓
-                </span>
+                <span id="fam-approval-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">حساب معتمد ✓</span>
             </div>
             <div class="flex items-center gap-2">
                 <button onclick="openModal('password-modal')" class="px-3 py-1.5 rounded-xl theme-card text-xs font-bold text-amber-400 flex items-center gap-1.5">
@@ -417,20 +345,17 @@
             </div>
         </div>
 
-        <!-- بطاقة الترحيب بالعائلة -->
         <section class="theme-card rounded-3xl p-5">
             <div class="flex items-center justify-between gap-3">
                 <div class="space-y-1 flex-1 min-w-0">
                     <p class="text-xs font-semibold" style="color: var(--text-secondary);">مرحباً بك في ملف عائلتك السحابي</p>
                     <h2 id="fam-welcome-name" class="text-xl sm:text-2xl font-black truncate">اسم رب الأسرة</h2>
                 </div>
-                <div id="fam-avatar-letter" class="w-14 h-14 rounded-2xl theme-card-inner flex items-center justify-center text-2xl font-black text-amber-400 shrink-0">
-                    م
-                </div>
+                <div id="fam-avatar-letter" class="w-14 h-14 rounded-2xl theme-card-inner flex items-center justify-center text-2xl font-black text-amber-400 shrink-0">م</div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 mt-4">
-                <button onclick="copyFamilyCode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full theme-card-inner hover:border-amber-400 text-xs font-mono font-bold text-amber-400 transition" title="نسخ كود العائلة">
+                <button onclick="copyFamilyCode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full theme-card-inner hover:border-amber-400 text-xs font-mono font-bold text-amber-400 transition">
                     <span id="fam-badge-code">Z-000000</span>
                     <i data-lucide="copy" class="w-3 h-3"></i>
                 </button>
@@ -448,7 +373,6 @@
             </div>
         </section>
 
-        <!-- بطاقات الخدمات السريعة -->
         <section class="grid grid-cols-1 gap-3">
             <div onclick="openNeedsModal()" class="theme-card rounded-2xl p-4 cursor-pointer hover:border-amber-400/50 transition group">
                 <div class="flex items-start justify-between gap-3">
@@ -485,7 +409,6 @@
             </div>
         </section>
 
-        <!-- شريط التبويبات للعائلة -->
         <nav class="sticky top-[57px] z-20 py-1.5 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-main) 88%, transparent);">
             <div class="theme-card rounded-full p-1.5 grid grid-cols-3 gap-1">
                 <button onclick="switchFamilyTab('overview')" id="ftab-btn-overview" class="py-2 px-2 rounded-full text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-emerald-600 text-white">
@@ -503,9 +426,7 @@
             </div>
         </nav>
 
-        <!-- تبويب 1: نظرة عامة -->
         <div id="ftab-panel-overview" class="space-y-4 animate-panel">
-            <!-- حلقة اكتمال الملف -->
             <div class="theme-card rounded-3xl p-5 space-y-4">
                 <div class="flex items-center justify-between gap-4">
                     <div class="space-y-1.5">
@@ -516,12 +437,10 @@
                         <h3 class="text-lg font-extrabold">اكتمال ملف العائلة</h3>
                         <p id="completion-next-hint" class="text-xs" style="color: var(--text-secondary);">استكمل البيانات الأساسية وأفراد العائلة</p>
                     </div>
-
                     <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
                         <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
                             <circle cx="50" cy="50" r="40" stroke="rgba(212, 175, 55, 0.16)" stroke-width="9" fill="none" />
-                            <circle id="completion-ring-circle" cx="50" cy="50" r="40" stroke="#d4af37" stroke-width="9" fill="none"
-                                stroke-dasharray="251.2" stroke-dashoffset="100.48" stroke-linecap="round" class="transition-all duration-700" />
+                            <circle id="completion-ring-circle" cx="50" cy="50" r="40" stroke="#d4af37" stroke-width="9" fill="none" stroke-dasharray="251.2" stroke-dashoffset="100.48" stroke-linecap="round" class="transition-all duration-700" />
                         </svg>
                         <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                             <span id="completion-ring-percent" class="text-xl font-black">60%</span>
@@ -529,13 +448,11 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-input);">
                     <div id="completion-bar-fill" class="h-full bg-gradient-to-l from-amber-400 to-emerald-500 rounded-full transition-all duration-700" style="width: 60%;"></div>
                 </div>
             </div>
 
-            <!-- بطاقة أحكام وتعليمات الإدارة المعتمدة -->
             <div class="theme-card rounded-3xl p-4 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-amber-400 flex items-center gap-1.5">
@@ -547,7 +464,6 @@
                 <p id="fam-bylaws-preview" class="text-xs line-clamp-2 leading-relaxed" style="color: var(--text-secondary);"></p>
             </div>
 
-            <!-- سجل المساعدات المستلمة -->
             <div class="theme-card rounded-3xl p-5 space-y-4">
                 <div class="flex items-start justify-between gap-3">
                     <div>
@@ -557,4 +473,111 @@
                     <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
                         <i data-lucide="gift" class="w-5 h-5"></i>
                     </div>
-                
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="theme-card-inner rounded-2xl p-3.5">
+                        <span class="text-xs font-bold block" style="color: var(--text-secondary);">إجمالي المساعدات</span>
+                        <span id="aid-total-count" class="text-2xl font-black mt-0.5 block">0</span>
+                    </div>
+                    <div class="theme-card-inner rounded-2xl p-3.5">
+                        <span class="text-xs font-bold block" style="color: var(--text-secondary);">هذا الشهر</span>
+                        <span id="aid-month-count" class="text-2xl font-black mt-0.5 block">0</span>
+                    </div>
+                </div>
+                <div id="aid-timeline-container" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <div id="ftab-panel-details" class="hidden space-y-4 animate-panel">
+            <div class="theme-card rounded-3xl p-5 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold">بيانات العائلة</h3>
+                    <p id="fam-edit-permission-note" class="text-xs" style="color: var(--text-secondary);">المعلومات الأساسية المسجلة لدى الإدارة</p>
+                </div>
+                <button id="btn-enable-fam-edit" onclick="enableFamilyEditMode()" class="px-4 py-2 rounded-xl theme-card-inner hover:border-amber-400 text-xs font-extrabold text-amber-400 flex items-center gap-1.5 transition">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                    <span>تعديل البيانات</span>
+                </button>
+            </div>
+
+            <div id="details-view-mode" class="space-y-4">
+                <div class="theme-card rounded-3xl p-5 space-y-2.5" id="details-sec1-list"></div>
+                <div class="theme-card rounded-3xl p-5 space-y-2.5" id="details-sec2-list"></div>
+            </div>
+
+            <form id="details-edit-form" onsubmit="saveFamilyDetails(event)" class="hidden theme-card rounded-3xl p-5 space-y-3.5">
+                <h4 class="font-extrabold text-sm text-amber-400 border-b pb-2" style="border-color: var(--border-gold);">تحديث بيانات العائلة</h4>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم رب الأسرة رباعي *</label>
+                    <input type="text" id="edit-headName" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">تاريخ ميلاد رب الأسرة</label>
+                        <input type="date" id="edit-headDob" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم الجوال الأساسي</label>
+                        <input type="tel" id="edit-phonePrimary" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">المخيم / الحي / المربع</label>
+                        <select id="edit-zone" class="w-full px-3 py-2.5 rounded-xl theme-input text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم الخيمة / السكن الحالي</label>
+                        <input type="text" id="edit-currentAddress" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم الزوجة رباعي</label>
+                        <input type="text" id="edit-wifeName" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم هوية الزوجة</label>
+                        <input type="text" id="edit-wifeId" maxlength="9" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">تاريخ ميلاد الزوجة</label>
+                        <input type="date" id="edit-wifeDob" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">المحافظة الأصلية</label>
+                        <input type="text" id="edit-originalGov" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">الحالة الصحية لرب الأسرة</label>
+                    <select id="edit-headHealth" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                        <option value="سليم">سليم</option>
+                        <option value="مصاب">مصاب</option>
+                        <option value="مريض مزمن">مريض مزمن</option>
+                        <option value="ذوي احتياجات خاصة">ذوي احتياجات خاصة</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="cancelFamilyEditMode()" class="py-3 rounded-xl theme-card-inner font-bold text-xs">إلغاء</button>
+                    <button type="submit" class="py-3 rounded-xl btn-gold text-xs">حفظ التعديلات</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="ftab-panel-members" class="hidden space-y-4 animate-panel">
+            <div class="theme-card rounded-3xl p-5 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold">أفراد العائلة</h3>
+                    <p id="members-tab-subtitle" class="text-xs" style="color: var(--text-secondary);">إدارة بيانات جميع أفراد الأسرة</p>
+                </div>
+                <button onclick="openMemberModal()" class="px-4 py-2.5 rounded-xl btn-gold text-xs flex items-center gap-1.5">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>إضافة فرد</span>
+                </button>
+            </div>
+            <div id="members-list-container" class="space-y-3"></div>
+        </div>
+    </div>
