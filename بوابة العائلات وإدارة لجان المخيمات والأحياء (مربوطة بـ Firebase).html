@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة العائلات وإدارة لجان المخيمات والأحياء</title>
+    
+    <!-- الخطوط العربية: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            /* الوضع النهاري الكريمي-الذهبي (Cream-Gold Light Theme) */
+            --bg-main: #f9f7f2;
+            --bg-secondary: #f1ede2;
+            --bg-card: #ffffff;
+            --bg-card-inner: #f5f2e9;
+            --bg-input: #efeadd;
+            --border-gold: rgba(181, 137, 29, 0.25);
+            --border-strong: rgba(181, 137, 29, 0.45);
+            --text-primary: #1d241e;
+            --text-secondary: #5a635b;
+            --text-muted: #7f8780;
+            --gold-accent: #b5891d;
+            --gold-hover: #967012;
+            --gold-soft: rgba(181, 137, 29, 0.14);
+            --emerald-accent: #16a34a;
+            --shadow-card: 0 8px 24px -6px rgba(120, 95, 25, 0.08);
+        }
+
+        html.dark {
+            /* الوضع الليلي الزيتوني-الذهبي (Olive-Gold Dark Theme) */
+            --bg-main: #0f1410;
+            --bg-secondary: #161d17;
+            --bg-card: #1e271f;
+            --bg-card-inner: #151c16;
+            --bg-input: #111712;
+            --border-gold: rgba(212, 175, 55, 0.22);
+            --border-strong: rgba(212, 175, 55, 0.45);
+            --text-primary: #f3f1ea;
+            --text-secondary: #b5b3a7;
+            --text-muted: #848378;
+            --gold-accent: #d4af37;
+            --gold-hover: #e6c65c;
+            --gold-soft: rgba(212, 175, 55, 0.14);
+            --emerald-accent: #22c55e;
+            --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.09) 0%, transparent 55%),
+                radial-gradient(circle at 85% 90%, rgba(22, 163, 74, 0.05) 0%, transparent 45%);
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-card-inner {
+            background-color: var(--bg-card-inner);
+            border: 1px solid var(--border-gold);
+        }
+
+        .theme-input {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-gold);
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+
+        .theme-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #b5891d 0%, #d4af37 50%, #e6c65c 100%);
+            color: #0f1410;
+            font-weight: 800;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.42);
+            filter: brightness(1.04);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 9999px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-panel {
+            animation: fadeSlideUp 0.25s ease-out forwards;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                background-image: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #print-report-container {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            th, td {
+                border: 1px solid #333 !important;
+                padding: 6px 8px !important;
+                text-align: right !important;
+                font-size: 11px !important;
+            }
+            th {
+                background-color: #f0f0f0 !important;
+                font-weight: bold !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30">
+
+    <!-- ========================================================= -->
+    <!-- شاشة التحميل السحابي (Cloud Splash Screen)                 -->
+    <!-- ========================================================= -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 transition-opacity duration-300 no-print" style="background-color: var(--bg-main);">
+        <div class="relative w-24 h-24 rounded-full flex items-center justify-center mb-4 border-2 border-amber-500/40 bg-amber-500/10 shadow-xl">
+            <div class="absolute inset-0 rounded-full border-2 border-t-amber-400 border-r-transparent border-b-emerald-500 border-l-transparent animate-spin"></div>
+            <i data-lucide="cloud" class="w-10 h-10 text-amber-400"></i>
+        </div>
+        <h2 id="splash-site-title" class="text-xl font-black tracking-wide mb-1">لجنة المخيم والحي</h2>
+        <p class="text-xs font-medium" style="color: var(--text-secondary);">جارٍ الاتصال بقاعدة البيانات السحابية (mohamed-sh-86378)...</p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- تنبيه خطأ إعدادات Firebase (يظهر فقط إذا لم تُفعّل الخدمة) -->
+    <!-- ========================================================= -->
+    <div id="firebase-setup-alert" class="hidden max-w-3xl mx-auto mt-4 px-4 no-print">
+        <div class="rounded-2xl bg-rose-950/90 border border-rose-500/50 text-rose-100 p-4 text-xs space-y-2 shadow-lg">
+            <div class="flex items-center gap-2 font-black text-sm text-rose-300">
+                <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                <span id="fb-alert-title">تنبيه إعداد Firebase Console</span>
+            </div>
+            <p id="fb-alert-desc" class="leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- الشريط العلوي الدائم (Persistent Top Header)               -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 backdrop-blur-md border-b px-3 sm:px-6 py-2.5 no-print" style="background-color: color-mix(in srgb, var(--bg-main) 92%, transparent); border-color: var(--border-gold);">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- الشعار واسم الموقع وحالة السحابة -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl p-0.5 bg-gradient-to-tr from-amber-500 via-emerald-500 to-amber-300 shadow-md shrink-0">
+                    <div class="w-full h-full rounded-[14px] flex items-center justify-center" style="background-color: var(--bg-card);">
+                        <i data-lucide="tent" class="w-5 h-5 text-amber-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <h1 id="header-site-title" class="text-sm sm:text-base font-black leading-tight">لجنة المخيم والحي</h1>
+                        <!-- شارة حالة الاتصال السحابي -->
+                        <span id="cloud-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="cloud-status-text">جارٍ الربط...</span>
+                        </span>
+                    </div>
+                    <p id="header-site-subtitle" class="text-[11px] hidden sm:block" style="color: var(--text-secondary);">بوابة العائلات والإدارة الشاملة</p>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل السريع -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="switchMainView('family-auth')" id="nav-btn-family" class="px-3 py-2 rounded-xl theme-card-inner hover:border-amber-400 text-xs font-extrabold flex items-center gap-1.5 transition">
+                    <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span class="hidden sm:inline">بوابة العائلات</span>
+                </button>
+
+                <button onclick="openSuperAdminEntry()" id="nav-btn-admin" class="px-3.5 py-2 rounded-xl btn-gold text-xs flex items-center gap-1.5">
+                    <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                    <span>لوحة المدير العام</span>
+                </button>
+
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl theme-card-inner flex items-center justify-center text-amber-400 hover:border-amber-400 transition" title="تبديل المظهر الليلي / النهاري">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-amber-600"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- شريط الإعلانات الرسمي (Urgent Announcement Ticker)         -->
+    <!-- ========================================================= -->
+    <div id="global-announcement-banner" class="hidden border-b px-4 py-2.5 text-xs no-print" style="background: linear-gradient(90deg, rgba(212,175,55,0.16), rgba(22,163,74,0.14)); border-color: var(--border-strong);">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black text-[10px] shrink-0">تنويه إداري</span>
+                <p id="global-announcement-text" class="font-bold"></p>
+            </div>
+            <span id="global-announcement-date" class="text-[11px] font-mono shrink-0 hidden sm:inline" style="color: var(--text-secondary);"></span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- شاشة وضع الصيانة للزوار (Maintenance Mode Screen)          -->
+    <!-- ========================================================= -->
+    <div id="maintenance-screen" class="hidden max-w-lg mx-auto my-12 px-4 text-center space-y-5 animate-panel no-print">
+        <div class="theme-card rounded-3xl p-8 space-y-4">
+            <div class="w-20 h-20 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
+                <i data-lucide="wrench" class="w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-black">الموقع في وضع الصيانة والتحديث</h2>
+            <p id="maintenance-message-display" class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                تقوم إدارة اللجنة حالياً بتحديث البيانات وتدقيق الكشوفات، يرجى العودة لاحقاً.
+            </p>
+            <div class="pt-2">
+                <button onclick="openSuperAdminEntry()" class="px-5 py-2.5 rounded-xl btn-gold text-xs inline-flex items-center gap-2">
+                    <i data-lucide="crown" class="w-4 h-4"></i>
+                    <span>دخول المدير العام (تجاوز الصيانة)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. شاشة بوابة العائلات: تسجيل الدخول والتسجيل             -->
+    <!-- ========================================================= -->
+    <div id="family-auth-view" class="max-w-lg mx-auto py-6 px-4 space-y-5 animate-panel no-print">
+        
+        <!-- بطاقة الهوية والموقع -->
+        <div class="text-center space-y-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>بوابة العائلات الإلكترونية السحابية</span>
+            </div>
+            <h2 id="auth-committee-heading" class="text-2xl sm:text-3xl font-black">لجنة المخيم والحي</h2>
+            <p id="auth-location-sub" class="text-xs flex items-center justify-center gap-1.5" style="color: var(--text-secondary);">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>قطاع غزة — المقر الإداري للمخيم والحي</span>
+            </p>
+        </div>
+
+        <!-- بطاقة تسجيل الدخول برقم الهوية وكلمة المرور -->
+        <div class="theme-card rounded-3xl p-6 sm:p-7 space-y-5">
+            <div class="text-center space-y-1">
+                <h3 class="text-xl font-extrabold">الدخول إلى ملف العائلة</h3>
+                <p class="text-xs" style="color: var(--text-secondary);">أدخل رقم هوية رب الأسرة وكلمة المرور لمتابعة بياناتك ومساعداتك</p>
+            </div>
+
+            <form onsubmit="handleFamilyLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">رقم هوية رب الأسرة (9 أرقام)</label>
+                    <div class="relative">
+                        <i data-lucide="id-card" class="w-4 h-4 text-amber-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="login-national-id" maxlength="9" pattern="[0-9]{9}" required placeholder="مثال: 802125773" dir="ltr"
+                            class="w-full pr-10 pl-4 py-3 rounded-xl theme-input text-sm font-mono font-bold text-right">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">كلمة المرور</label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="w-4 h-4 text-amber-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="password" id="login-password" required placeholder="••••••••" dir="ltr"
+                            class="w-full pr-10 pl-10 py-3 rounded-xl theme-input text-sm font-mono text-right">
+                        <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400/80 hover:text-amber-400">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-family-login-submit" class="w-full py-3.5 rounded-xl btn-gold text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>تسجيل الدخول</span>
+                </button>
+            </form>
+
+            <div class="flex items-center justify-between text-xs pt-1">
+                <button type="button" onclick="openModal('recover-modal')" class="inline-flex items-center gap-1 font-semibold hover:text-amber-400 transition" style="color: var(--text-secondary);">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>استعلام عن حالة الملف</span>
+                </button>
+                <button type="button" onclick="openModal('public-bylaws-modal')" class="inline-flex items-center gap-1 font-semibold text-amber-400 hover:underline">
+                    <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>
+                    <span>أحكام وشروط الإدارة</span>
+                </button>
+            </div>
+
+            <div class="relative flex items-center py-0.5">
+                <div class="flex-grow border-t" style="border-color: var(--border-gold);"></div>
+                <span class="flex-shrink mx-3 text-xs font-bold" style="color: var(--text-muted);">أو</span>
+                <div class="flex-grow border-t" style="border-color: var(--border-gold);"></div>
+            </div>
+
+            <!-- زر تسجيل كعائلة جديدة -->
+            <div id="register-action-wrapper">
+                <button type="button" onclick="openRegisterModal(false)" class="w-full py-3 rounded-xl theme-card-inner hover:border-amber-400/60 font-bold text-sm flex items-center justify-center gap-2 transition">
+                    <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>
+                    <span>تسجيل كعائلة جديدة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- بطاقة موقع اللجنة الجغرافي والتواصل -->
+        <div class="theme-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="map" class="w-4 h-4 text-amber-400"></i>
+                    <h4 class="text-xs font-extrabold">موقع مقر اللجنة ونقاط التوزيع</h4>
+                </div>
+                <a id="public-maps-link" href="https://maps.google.com/?q=31.5017,34.4668" target="_blank" class="text-[11px] font-bold text-amber-400 hover:underline flex items-center gap-1">
+                    <span>فتح في الخرائط</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+            </div>
+            <p id="public-address-text" class="text-xs" style="color: var(--text-secondary);">قطاع غزة — المقر الإداري للمخيم والحي</p>
+            <div class="flex items-center justify-between text-[11px] pt-1 border-t" style="border-color: var(--border-gold); color: var(--text-muted);">
+                <span>المدير العام: <strong id="public-manager-name" class="text-amber-400">إدارة اللجنة</strong></span>
+                <span dir="ltr" id="public-support-phone" class="font-mono">0590000000</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. واجهة بوابة العائلة بعد الدخول (Family Dashboard View)  -->
+    <!-- ========================================================= -->
+    <div id="family-dashboard-view" class="hidden max-w-lg mx-auto py-4 px-4 pb-16 space-y-4 animate-panel no-print">
+        
+        <!-- شريط حالة حساب العائلة وخروج -->
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span id="fam-approval-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    حساب معتمد ✓
+                </span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openModal('password-modal')" class="px-3 py-1.5 rounded-xl theme-card text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                    <span>كلمة المرور</span>
+                </button>
+                <button onclick="logoutSession()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>خروج</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- بطاقة الترحيب بالعائلة -->
+        <section class="theme-card rounded-3xl p-5">
+            <div class="flex items-center justify-between gap-3">
+                <div class="space-y-1 flex-1 min-w-0">
+                    <p class="text-xs font-semibold" style="color: var(--text-secondary);">مرحباً بك في ملف عائلتك السحابي</p>
+                    <h2 id="fam-welcome-name" class="text-xl sm:text-2xl font-black truncate">اسم رب الأسرة</h2>
+                </div>
+                <div id="fam-avatar-letter" class="w-14 h-14 rounded-2xl theme-card-inner flex items-center justify-center text-2xl font-black text-amber-400 shrink-0">
+                    م
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+                <button onclick="copyFamilyCode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full theme-card-inner hover:border-amber-400 text-xs font-mono font-bold text-amber-400 transition" title="نسخ كود العائلة">
+                    <span id="fam-badge-code">Z-000000</span>
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                </button>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full theme-card-inner text-xs font-semibold" style="color: var(--text-secondary);">
+                    <i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i>
+                    <span id="fam-badge-zone">غير مصنفة</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full theme-card-inner text-xs font-semibold" style="color: var(--text-secondary);">
+                    <i data-lucide="users" class="w-3 h-3 text-amber-400"></i>
+                    <span id="fam-badge-members">0 فرد</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+                    <span id="fam-badge-completion">الملف 60%</span>
+                </span>
+            </div>
+        </section>
+
+        <!-- بطاقات الخدمات السريعة -->
+        <section class="grid grid-cols-1 gap-3">
+            <div onclick="openNeedsModal()" class="theme-card rounded-2xl p-4 cursor-pointer hover:border-amber-400/50 transition group">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <h3 class="text-base font-extrabold group-hover:text-amber-400 transition">تسجيل احتياجات أسرتي</h3>
+                        <p class="text-xs" style="color: var(--text-secondary);">أرسل احتياجات أسرتك إلى الإدارة لدراستها</p>
+                        <div class="pt-1 inline-flex items-center gap-1 text-xs font-bold text-amber-400">
+                            <span>فتح النموذج</span>
+                            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                            <span id="needs-badge-count" class="mr-2 px-2 py-0.5 rounded-full bg-amber-500/15 text-[11px] hidden">0</span>
+                        </div>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl bg-rose-500 flex items-center justify-center text-white shrink-0">
+                        <i data-lucide="hand-heart" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div onclick="openComplaintsModal()" class="theme-card rounded-2xl p-4 cursor-pointer hover:border-amber-400/50 transition group">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <h3 class="text-base font-extrabold group-hover:text-amber-400 transition">تقديم شكوى أو استفسار</h3>
+                        <p class="text-xs" style="color: var(--text-secondary);">قدم شكواك وتابع رد المدير العام هنا في بوابتك</p>
+                        <div class="pt-1 inline-flex items-center gap-1 text-xs font-bold text-amber-400">
+                            <span>فتح النموذج</span>
+                            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                            <span id="complaints-badge-count" class="mr-2 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] hidden">0</span>
+                        </div>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl bg-orange-500 flex items-center justify-center text-white shrink-0">
+                        <i data-lucide="message-square-warning" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- شريط التبويبات للعائلة -->
+        <nav class="sticky top-[57px] z-20 py-1.5 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-main) 88%, transparent);">
+            <div class="theme-card rounded-full p-1.5 grid grid-cols-3 gap-1">
+                <button onclick="switchFamilyTab('overview')" id="ftab-btn-overview" class="py-2 px-2 rounded-full text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-emerald-600 text-white">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    <span>نظرة عامة</span>
+                </button>
+                <button onclick="switchFamilyTab('details')" id="ftab-btn-details" class="py-2 px-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition" style="color: var(--text-secondary);">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                    <span>بيانات العائلة</span>
+                </button>
+                <button onclick="switchFamilyTab('members')" id="ftab-btn-members" class="py-2 px-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition" style="color: var(--text-secondary);">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                    <span>أفراد العائلة</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- تبويب 1: نظرة عامة -->
+        <div id="ftab-panel-overview" class="space-y-4 animate-panel">
+            <!-- حلقة اكتمال الملف -->
+            <div class="theme-card rounded-3xl p-5 space-y-4">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            <span id="completion-stage-badge">المرحلة 1 من 2</span>
+                        </span>
+                        <h3 class="text-lg font-extrabold">اكتمال ملف العائلة</h3>
+                        <p id="completion-next-hint" class="text-xs" style="color: var(--text-secondary);">استكمل البيانات الأساسية وأفراد العائلة</p>
+                    </div>
+
+                    <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" stroke="rgba(212, 175, 55, 0.16)" stroke-width="9" fill="none" />
+                            <circle id="completion-ring-circle" cx="50" cy="50" r="40" stroke="#d4af37" stroke-width="9" fill="none"
+                                stroke-dasharray="251.2" stroke-dashoffset="100.48" stroke-linecap="round" class="transition-all duration-700" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <span id="completion-ring-percent" class="text-xl font-black">60%</span>
+                            <span class="text-[10px] font-bold" style="color: var(--text-secondary);">مكتمل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-input);">
+                    <div id="completion-bar-fill" class="h-full bg-gradient-to-l from-amber-400 to-emerald-500 rounded-full transition-all duration-700" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة أحكام وتعليمات الإدارة المعتمدة -->
+            <div class="theme-card rounded-3xl p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-amber-400 flex items-center gap-1.5">
+                        <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                        <span>أحكام وتعليمات الإدارة المعتمدة</span>
+                    </span>
+                    <button onclick="openModal('public-bylaws-modal')" class="text-[11px] font-bold underline" style="color: var(--text-secondary);">قراءة الكل</button>
+                </div>
+                <p id="fam-bylaws-preview" class="text-xs line-clamp-2 leading-relaxed" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <!-- سجل المساعدات المستلمة -->
+            <div class="theme-card rounded-3xl p-5 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold text-amber-400">سجل عائلتك الموثق</span>
+                        <h3 class="text-xl font-black">المساعدات المُستلمة</h3>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="theme-card-inner rounded-2xl p-3.5">
+                        <span class="text-xs font-bold block" style="color: var(--text-secondary);">إجمالي المساعدات</span>
+                        <span id="aid-total-count" class="text-2xl font-black mt-0.5 block">0</span>
+                    </div>
+                    <div class="theme-card-inner rounded-2xl p-3.5">
+                        <span class="text-xs font-bold block" style="color: var(--text-secondary);">هذا الشهر</span>
+                        <span id="aid-month-count" class="text-2xl font-black mt-0.5 block">0</span>
+                    </div>
+                </div>
+
+                <div id="aid-timeline-container" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- تبويب 2: بيانات العائلة -->
+        <div id="ftab-panel-details" class="hidden space-y-4 animate-panel">
+            <div class="theme-card rounded-3xl p-5 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold">بيانات العائلة</h3>
+                    <p id="fam-edit-permission-note" class="text-xs" style="color: var(--text-secondary);">المعلومات الأساسية المسجلة لدى الإدارة</p>
+                </div>
+                <button id="btn-enable-fam-edit" onclick="enableFamilyEditMode()" class="px-4 py-2 rounded-xl theme-card-inner hover:border-amber-400 text-xs font-extrabold text-amber-400 flex items-center gap-1.5 transition">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                    <span>تعديل البيانات</span>
+                </button>
+            </div>
+
+            <!-- وضع العرض -->
+            <div id="details-view-mode" class="space-y-4">
+                <div class="theme-card rounded-3xl p-5 space-y-2.5" id="details-sec1-list"></div>
+                <div class="theme-card rounded-3xl p-5 space-y-2.5" id="details-sec2-list"></div>
+            </div>
+
+            <!-- وضع التعديل -->
+            <form id="details-edit-form" onsubmit="saveFamilyDetails(event)" class="hidden theme-card rounded-3xl p-5 space-y-3.5">
+                <h4 class="font-extrabold text-sm text-amber-400 border-b pb-2" style="border-color: var(--border-gold);">تحديث بيانات العائلة</h4>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم رب الأسرة رباعي *</label>
+                    <input type="text" id="edit-headName" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">تاريخ ميلاد رب الأسرة</label>
+                        <input type="date" id="edit-headDob" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم الجوال الأساسي</label>
+                        <input type="tel" id="edit-phonePrimary" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">المخيم / الحي / المربع</label>
+                        <select id="edit-zone" class="w-full px-3 py-2.5 rounded-xl theme-input text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم الخيمة / السكن الحالي</label>
+                        <input type="text" id="edit-currentAddress" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم الزوجة رباعي</label>
+                        <input type="text" id="edit-wifeName" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم هوية الزوجة</label>
+                        <input type="text" id="edit-wifeId" maxlength="9" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">تاريخ ميلاد الزوجة</label>
+                        <input type="date" id="edit-wifeDob" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">المحافظة الأصلية</label>
+                        <input type="text" id="edit-originalGov" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">الحالة الصحية لرب الأسرة</label>
+                    <select id="edit-headHealth" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                        <option value="سليم">سليم</option>
+                        <option value="مصاب">مصاب</option>
+                        <option value="مريض مزمن">مريض مزمن</option>
+                        <option value="ذوي احتياجات خاصة">ذوي احتياجات خاصة</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="cancelFamilyEditMode()" class="py-3 rounded-xl theme-card-inner font-bold text-xs">إلغاء</button>
+                    <button type="submit" class="py-3 rounded-xl btn-gold text-xs">حفظ التعديلات</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- تبويب 3: أفراد العائلة -->
+        <div id="ftab-panel-members" class="hidden space-y-4 animate-panel">
+            <div class="theme-card rounded-3xl p-5 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold">أفراد العائلة</h3>
+                    <p id="members-tab-subtitle" class="text-xs" style="color: var(--text-secondary);">إدارة بيانات جميع أفراد الأسرة</p>
+                </div>
+                <button onclick="openMemberModal()" class="px-4 py-2.5 rounded-xl btn-gold text-xs flex items-center gap-1.5">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>إضافة فرد</span>
+                </button>
+            </div>
+            <div id="members-list-container" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 3. لوحة تحكم المدير العام والمالك الحصري (Super Admin)     -->
+    <!-- ========================================================= -->
+    <div id="super-admin-view" class="hidden max-w-6xl mx-auto py-5 px-4 pb-20 space-y-5 animate-panel no-print">
+        
+        <!-- ترويسة لوحة المدير العام -->
+        <div class="theme-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 border-amber-500/40">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 flex items-center justify-center shadow-lg shrink-0">
+                    <i data-lucide="crown" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-lg sm:text-xl font-black">غرفة تحكم المدير العام والمالك الحصري</h2>
+                        <span id="admin-role-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 text-[11px] font-extrabold">
+                            Super Admin
+                        </span>
+                    </div>
+                    <p class="text-xs mt-0.5" style="color: var(--text-secondary);">
+                        مرحباً <strong id="admin-welcome-name" class="text-amber-400">المدير العام</strong> — لديك الصلاحية المطلقة للتحكم بأحكام الموقع، ملفاته، ومناطقه.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="printOfficialReport()" class="px-3.5 py-2 rounded-xl theme-card-inner hover:border-amber-400 text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+                    <span>طباعة كشف رسمي</span>
+                </button>
+                <button onclick="logoutSession()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 hover:bg-rose-500/25 text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>خروج الإدارة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- بطاقات الإحصائيات الشاملة -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="theme-card rounded-2xl p-4">
+                <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">إجمالي العائلات</span>
+                <span id="adm-stat-families" class="text-2xl font-black text-amber-400 mt-1 block">0</span>
+            </div>
+            <div class="theme-card rounded-2xl p-4">
+                <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">إجمالي الأفراد</span>
+                <span id="adm-stat-members" class="text-2xl font-black text-emerald-400 mt-1 block">0</span>
+            </div>
+            <div class="theme-card rounded-2xl p-4">
+                <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">بانتظار الاعتماد</span>
+                <span id="adm-stat-pending" class="text-2xl font-black text-orange-400 mt-1 block">0</span>
+            </div>
+            <div class="theme-card rounded-2xl p-4">
+                <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">طلبات الاحتياج</span>
+                <span id="adm-stat-needs" class="text-2xl font-black text-rose-400 mt-1 block">0</span>
+            </div>
+            <div class="theme-card rounded-2xl p-4 col-span-2 sm:col-span-1">
+                <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">المخيمات والأحياء</span>
+                <span id="adm-stat-camps" class="text-2xl font-black text-sky-400 mt-1 block">0</span>
+            </div>
+        </div>
+
+        <!-- شريط تبويبات المدير العام -->
+        <div class="theme-card rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="switchAdminTab('families')" id="atab-families" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shrink-0 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>العائلات والمساعدات</span>
+            </button>
+            <button onclick="switchAdminTab('rules')" id="atab-rules" class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5" style="color: var(--text-secondary);">
+                <i data-lucide="gavel" class="w-4 h-4 text-amber-400"></i>
+                <span>الأحكام والقواعد</span>
+            </button>
+            <button onclick="switchAdminTab('locations')" id="atab-locations" class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5" style="color: var(--text-secondary);">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                <span>الموقع والمناطق</span>
+            </button>
+            <button onclick="switchAdminTab('files')" id="atab-files" class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5" style="color: var(--text-secondary);">
+                <i data-lucide="folder-archive" class="w-4 h-4 text-amber-400"></i>
+                <span>الملفات وقاعدة البيانات</span>
+            </button>
+            <button onclick="switchAdminTab('requests')" id="atab-requests" class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5" style="color: var(--text-secondary);">
+                <i data-lucide="inbox" class="w-4 h-4 text-amber-400"></i>
+                <span>الاحتياجات والشكاوى</span>
+            </button>
+            <button onclick="switchAdminTab('team')" id="atab-team" class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5" style="color: var(--text-secondary);">
+                <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+                <span>المشرفون وسجل الرقابة</span>
+            </button>
+        </div>
+
+        <!-- التبويب 1: إدارة العائلات وصرف المساعدات -->
+        <div id="apanel-families" class="space-y-4 animate-panel">
+            <div class="theme-card rounded-3xl p-4 space-y-3">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-amber-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="adm-search-families" oninput="renderAdminFamilies()" placeholder="بحث باسم رب الأسرة، كود العائلة Z-XXXXXX، رقم الهوية، أو الخيمة..." class="w-full pr-10 pl-4 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <select id="adm-filter-camp" onchange="renderAdminFamilies()" class="px-3.5 py-2.5 rounded-xl theme-input text-xs font-bold">
+                        <option value="all">جميع المخيمات والمناطق</option>
+                    </select>
+                    <select id="adm-filter-status" onchange="renderAdminFamilies()" class="px-3.5 py-2.5 rounded-xl theme-input text-xs font-bold">
+                        <option value="all">جميع الحالات</option>
+                        <option value="معتمد">معتمد</option>
+                        <option value="قيد المراجعة">قيد المراجعة</option>
+                        <option value="موقوف">موقوف</option>
+                    </select>
+                </div>
+
+                <!-- صرف مساعدة موثقة لعائلة -->
+                <form onsubmit="handleAdminDistributeAid(event)" class="pt-3 border-t grid grid-cols-1 sm:grid-cols-6 gap-2.5 items-end" style="border-color: var(--border-gold);">
+                    <div class="sm:col-span-2">
+                        <label class="block text-[11px] font-bold mb-1 text-amber-400">صرف مساعدة موثقة لعائلة:</label>
+                        <select id="adm-aid-target-family" required class="w-full px-3 py-2 rounded-xl theme-input text-xs"></select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">نوع المساعدة</label>
+                        <input type="text" id="adm-aid-title" required placeholder="مثال: طرد غذائي" class="w-full px-3 py-2 rounded-xl theme-input text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">الكمية</label>
+                        <input type="text" id="adm-aid-qty" value="1" required placeholder="مثال: 1 طرد" class="w-full px-3 py-2 rounded-xl theme-input text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">الجهة المانحة</label>
+                        <input type="text" id="adm-aid-org" required placeholder="مثال: لجنة المخيم" class="w-full px-3 py-2 rounded-xl theme-input text-xs">
+                    </div>
+                    <button type="submit" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                        <span>توثيق الصرف</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="adm-families-container" class="space-y-3"></div>
+        </div>
+
+        <!-- التبويب 2: أحكام وقواعد الموقع -->
+        <div id="apanel-rules" class="hidden space-y-4 animate-panel">
+            <form onsubmit="saveSiteRules(event)" class="theme-card rounded-3xl p-6 space-y-6">
+                <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-gold);">
+                    <div>
+                        <h3 class="text-lg font-black text-amber-400">أحكام وقواعد تشغيل الموقع</h3>
+                        <p class="text-xs" style="color: var(--text-secondary);">أي تغيير هنا يحفظ في السحابة ويطبّق فوراً على جميع العائلات</p>
+                    </div>
+                    <i data-lucide="gavel" class="w-6 h-6 text-amber-400"></i>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <label class="theme-card-inner rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <span class="font-extrabold text-sm block">فتح تسجيل العائلات الجديدة</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">السماح للزوار بإنشاء حساب عائلة جديد من البوابة</span>
+                        </div>
+                        <input type="checkbox" id="rule-regOpen" class="w-5 h-5 accent-amber-500">
+                    </label>
+
+                    <label class="theme-card-inner rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <span class="font-extrabold text-sm block">اشتراط اعتماد المدير قبل التفعيل</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">تكون العائلة الجديدة "قيد المراجعة" حتى تعتمدها أنت</span>
+                        </div>
+                        <input type="checkbox" id="rule-requireApproval" class="w-5 h-5 accent-amber-500">
+                    </label>
+
+                    <label class="theme-card-inner rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <span class="font-extrabold text-sm block">السماح للعائلة بتعديل بياناتها</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">إتاحة زر تعديل البيانات الأساسية داخل بوابة العائلة</span>
+                        </div>
+                        <input type="checkbox" id="rule-allowFamilyEdit" class="w-5 h-5 accent-amber-500">
+                    </label>
+
+                    <label class="theme-card-inner rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer border-rose-500/30">
+                        <div>
+                            <span class="font-extrabold text-sm text-rose-400 block">تفعيل وضع الصيانة الشامل</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">إيقاف دخول الزوار مؤقتاً وإظهار رسالة الصيانة</span>
+                        </div>
+                        <input type="checkbox" id="rule-maintenanceMode" class="w-5 h-5 accent-rose-500">
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">الحد الأقصى لاختيار الاحتياجات في الطلب الواحد (1 - 12)</label>
+                        <input type="number" id="rule-maxNeeds" min="1" max="12" value="5" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">رسالة وضع الصيانة للزوار</label>
+                        <input type="text" id="rule-maintenanceMsg" placeholder="الموقع قيد الصيانة وتحديث البيانات..." class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-amber-400">لائحة أحكام وشروط الانتساب والصرف الرسمية:</label>
+                    <textarea id="rule-bylawsText" rows="6" class="w-full px-4 py-3 rounded-2xl theme-input text-sm leading-relaxed"></textarea>
+                </div>
+
+                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl btn-gold text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>اعتماد وحفظ أحكام وقواعد الموقع</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- التبويب 3: هوية الموقع والمناطق الجغرافية -->
+        <div id="apanel-locations" class="hidden space-y-5 animate-panel">
+            <form onsubmit="saveSiteIdentityAndLocation(event)" class="theme-card rounded-3xl p-6 space-y-5">
+                <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-gold);">
+                    <div>
+                        <h3 class="text-lg font-black text-amber-400">هوية الموقع والمقر الجغرافي</h3>
+                        <p class="text-xs" style="color: var(--text-secondary);">تحكم باسم الموقع، اسمك كمدير عام، الإحداثيات الجغرافية، ولوحة الإعلانات</p>
+                    </div>
+                    <i data-lucide="globe" class="w-6 h-6 text-amber-400"></i>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم الموقع / اللجنة الرئيسي *</label>
+                        <input type="text" id="loc-siteTitle" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">الوصف الفرعي للموقع</label>
+                        <input type="text" id="loc-siteSubtitle" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم المدير العام المعروض للجمهور</label>
+                        <input type="text" id="loc-managerName" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم هاتف / واتساب الإدارة</label>
+                        <input type="text" id="loc-supportPhone" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t" style="border-color: var(--border-gold);">
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">العنوان الجغرافي التفصيلي للمقر ونقطة التوزيع</label>
+                        <input type="text" id="loc-address" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">خط العرض (Latitude)</label>
+                        <input type="text" id="loc-lat" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">خط الطول (Longitude)</label>
+                        <input type="text" id="loc-lng" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                    <div class="flex items-end">
+                        <a id="adm-map-preview-link" href="https://maps.google.com/?q=31.5017,34.4668" target="_blank" class="w-full py-2.5 px-3 rounded-xl theme-card-inner hover:border-amber-400 text-xs font-bold text-amber-400 flex items-center justify-center gap-1.5">
+                            <i data-lucide="map" class="w-4 h-4"></i>
+                            <span>معاينة الموقع على الخريطة</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="theme-card-inner rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-400">شريط الإعلانات والتنبيهات أعلى الموقع</span>
+                        <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                            <input type="checkbox" id="loc-announcementActive" class="w-4 h-4 accent-amber-500">
+                            <span>تفعيل الإعلان</span>
+                        </label>
+                    </div>
+                    <input type="text" id="loc-announcementText" placeholder="اكتب نص الإعلان الهام الذي سيظهر لجميع العائلات..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+
+                <button type="submit" class="px-6 py-3 rounded-xl btn-gold text-xs flex items-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>حفظ الهوية والموقع الجغرافي</span>
+                </button>
+            </form>
+
+            <!-- إدارة المخيمات والأحياء والمربعات -->
+            <div class="theme-card rounded-3xl p-6 space-y-4">
+                <div>
+                    <h3 class="text-base font-black text-amber-400">إدارة المخيمات والأحياء والمربعات المعتمدة</h3>
+                    <p class="text-xs" style="color: var(--text-secondary);">تظهر هذه القائمة للعائلات عند التسجيل والتصنيف الجغرافي</p>
+                </div>
+
+                <form onsubmit="handleAddCampZone(event)" class="flex gap-2">
+                    <input type="text" id="new-camp-name" required placeholder="أدخل اسم المخيم أو الحي أو المربع (مثال: مخيم الشاطئ - مربع 3)" class="flex-1 px-4 py-2.5 rounded-xl theme-input text-sm">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl btn-gold text-xs shrink-0">+ إضافة منطقة</button>
+                </form>
+
+                <div id="adm-camps-grid" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+        </div>
+
+        <!-- التبويب 4: الملفات وقاعدة البيانات -->
+        <div id="apanel-files" class="hidden space-y-5 animate-panel">
+            <div class="theme-card rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-gold);">
+                    <div>
+                        <h3 class="text-lg font-black text-amber-400">إدارة ملفات قاعدة البيانات والنسخ الاحتياطي</h3>
+                        <p class="text-xs" style="color: var(--text-secondary);">تصدير كافة سجلات السحابة، استعادة نسخة احتياطية، أو استخراج كشوفات Excel</p>
+                    </div>
+                    <i data-lucide="database" class="w-6 h-6 text-amber-400"></i>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button onclick="exportFullSystemBackup()" class="p-4 rounded-2xl theme-card-inner hover:border-amber-400 text-right space-y-1.5 transition group">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                            <i data-lucide="download-cloud" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-sm group-hover:text-amber-400">تصدير نسخة احتياطية كاملة (JSON)</h4>
+                        <p class="text-[11px]" style="color: var(--text-secondary);">حفظ جميع العائلات، الأحكام، الإعدادات، وسجل المساعدات في ملف واحد</p>
+                    </button>
+
+                    <label class="p-4 rounded-2xl theme-card-inner hover:border-emerald-400 text-right space-y-1.5 transition cursor-pointer group">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-sm group-hover:text-emerald-400">استعادة نسخة احتياطية (JSON)</h4>
+                        <p class="text-[11px]" style="color: var(--text-secondary);">رفع ملف نسخة احتياطية سابقة لمزامنته مع السحابة فوراً</p>
+                        <input type="file" accept=".json" onchange="importSystemBackup(event)" class="hidden">
+                    </label>
+
+                    <button onclick="exportAllExcelCSV()" class="p-4 rounded-2xl theme-card-inner hover:border-sky-400 text-right space-y-1.5 transition group">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-sm group-hover:text-sky-400">تصدير كشف العائلات الشامل (Excel)</h4>
+                        <p class="text-[11px]" style="color: var(--text-secondary);">تحميل جدول CSV متوافق مع Excel باللغة العربية لكافة الأسر</p>
+                    </button>
+                </div>
+
+                <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-gold);">
+                    <button onclick="scanDuplicateNationalIds()" class="px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="scan-search" class="w-4 h-4"></i>
+                        <span>فحص تكرار أرقام الهوية في القاعدة</span>
+                    </button>
+
+                    <button onclick="approveAllPendingFamilies()" class="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="check-check" class="w-4 h-4"></i>
+                        <span>اعتماد جميع العائلات المعلقة دفعة واحدة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- التبويب 5: طلبات الاحتياج والشكاوى الواردة -->
+        <div id="apanel-requests" class="hidden space-y-5 animate-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="theme-card rounded-3xl p-5 space-y-3">
+                    <h3 class="text-base font-black text-rose-400 flex items-center gap-2">
+                        <i data-lucide="hand-heart" class="w-5 h-5"></i>
+                        <span>طلبات احتياجات الأسر</span>
+                    </h3>
+                    <div id="adm-needs-container" class="space-y-3"></div>
+                </div>
+
+                <div class="theme-card rounded-3xl p-5 space-y-3">
+                    <h3 class="text-base font-black text-orange-400 flex items-center gap-2">
+                        <i data-lucide="message-square-warning" class="w-5 h-5"></i>
+                        <span>الشكاوى والاستفسارات</span>
+                    </h3>
+                    <div id="adm-complaints-container" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التبويب 6: المشرفون وسجل الرقابة -->
+        <div id="apanel-team" class="hidden space-y-5 animate-panel">
+            <div class="theme-card rounded-3xl p-6 space-y-4">
+                <div>
+                    <h3 class="text-base font-black text-amber-400">إدارة المندوبين والمشرفين الفرعيين</h3>
+                    <p class="text-xs" style="color: var(--text-secondary);">أنشئ حسابات للمندوبين الميدانيين بصلاحيات محددة للدخول السحابي</p>
+                </div>
+
+                <form onsubmit="handleAddDelegate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <input type="text" id="del-name" required placeholder="اسم المندوب / المشرف" class="px-3.5 py-2.5 rounded-xl theme-input text-xs">
+                    <input type="text" id="del-username" required placeholder="اسم الدخول (أحرف إنجليزية)" dir="ltr" class="px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono text-right">
+                    <input type="text" id="del-password" required minlength="6" placeholder="كلمة المرور (6+ خانات)" dir="ltr" class="px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono text-right">
+                    <select id="del-role" class="px-3.5 py-2.5 rounded-xl theme-input text-xs font-bold">
+                        <option value="توزيع المساعدات فقط">توزيع المساعدات فقط</option>
+                        <option value="مراجعة العائلات والشكاوى">مراجعة العائلات والشكاوى</option>
+                        <option value="صلاحيات إدارية واسعة">صلاحيات إدارية واسعة</option>
+                    </select>
+                    <button type="submit" class="sm:col-span-4 py-2.5 rounded-xl btn-gold text-xs">+ إنشاء حساب مندوب سحابي</button>
+                </form>
+
+                <div id="adm-delegates-list" class="space-y-2"></div>
+            </div>
+
+            <div class="theme-card rounded-3xl p-6 space-y-3">
+                <h3 class="text-base font-black text-emerald-400 flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5"></i>
+                    <span>سجل الرقابة والعمليات الإدارية (Audit Log)</span>
+                </h3>
+                <div id="adm-audit-logs-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- النوافذ المنبثقة (Modals)                                 -->
+    <!-- ========================================================= -->
+
+    <!-- A. نافذة تفعيل / دخول المدير العام والمالك الحصري -->
+    <div id="super-admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="theme-card rounded-3xl w-full max-w-md overflow-hidden my-6 animate-panel border-amber-500/40">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-gold);">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="crown" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="sa-modal-title" class="font-black text-base">بوابة المدير العام والمالك</h3>
+                        <p id="sa-modal-sub" class="text-[11px]" style="color: var(--text-secondary);">التحكم الكامل بإدارة وأحكام الموقع</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('super-admin-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- 1. معالج تعيين المالك الحصري لأول مرة (Owner Claim Setup) -->
+            <form id="owner-setup-form" onsubmit="handleClaimOwnership(event)" class="hidden p-5 space-y-3.5">
+                <div class="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-300 leading-relaxed">
+                    <strong>تأسيس الملكية السحابية:</strong> لم يتم تعيين مدير عام للموقع بعد. سجل بياناتك الآن لتصبح أنت <strong>المالك والمدير العام الحصري</strong> وتُقفل الصلاحيات على حسابك في Firebase.
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم المدير العام الكامل *</label>
+                    <input type="text" id="setup-ownerName" required placeholder="مثال: محمد الشنطي" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم المستخدم للدخول (أحرف إنجليزية) *</label>
+                    <input type="text" id="setup-ownerUser" required pattern="[a-zA-Z0-9_]+" placeholder="مثال: mohamed" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">كلمة المرور الرئيسية (6 خانات على الأقل) *</label>
+                    <input type="password" id="setup-ownerPass" required minlength="6" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                </div>
+                <button type="submit" id="btn-claim-submit" class="w-full py-3.5 rounded-xl btn-gold text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>تفعيل الملكية والدخول كمدير عام</span>
+                </button>
+            </form>
+
+            <!-- 2. نموذج دخول المدير العام أو المندوبين -->
+            <form id="owner-login-form" onsubmit="handleAdminLogin(event)" class="hidden p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم المستخدم (المدير العام أو المندوب) *</label>
+                    <input type="text" id="admin-login-user" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">كلمة المرور *</label>
+                    <input type="password" id="admin-login-pass" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                </div>
+                <button type="submit" id="btn-admin-login-submit" class="w-full py-3.5 rounded-xl btn-gold text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>تسجيل الدخول للإدارة</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- B. نافذة تسجيل عائلة جديدة -->
+    <div id="register-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="theme-card rounded-3xl w-full max-w-md overflow-hidden my-6 animate-panel">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-gold);">
+                <h3 class="font-extrabold text-base">تسجيل عائلة جديدة</h3>
+                <button onclick="closeModal('register-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleRegisterFamily(event)" class="p-5 space-y-3.5 max-h-[82vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">اسم رب الأسرة رباعي *</label>
+                    <input type="text" id="reg-headName" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم الهوية (9 أرقام) *</label>
+                        <input type="text" id="reg-headId" maxlength="9" pattern="[0-9]{9}" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم الجوال *</label>
+                        <input type="tel" id="reg-phone" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">عدد الأفراد *</label>
+                        <input type="number" id="reg-membersCount" min="1" value="1" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm text-center font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">المخيم / الحي / المربع *</label>
+                        <select id="reg-zone" class="w-full px-3 py-2.5 rounded-xl theme-input text-sm"></select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">كلمة مرور الدخول للبوابة (6 خانات على الأقل) *</label>
+                    <input type="text" id="reg-password" required minlength="6" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                </div>
+                <label class="flex items-start gap-2 text-xs cursor-pointer pt-1">
+                    <input type="checkbox" required class="w-4 h-4 mt-0.5 accent-amber-500">
+                    <span style="color: var(--text-secondary);">أقر بصحة البيانات وأوافق على <button type="button" onclick="openModal('public-bylaws-modal')" class="text-amber-400 underline font-bold">أحكام وشروط الإدارة</button></span>
+                </label>
+                <button type="submit" id="btn-reg-family-submit" class="w-full py-3.5 rounded-xl btn-gold text-sm">اعتماد التسجيل وتوليد كود العائلة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- C. نافذة عرض أحكام وشروط الإدارة -->
+    <div id="public-bylaws-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="theme-card rounded-3xl w-full max-w-lg p-6 space-y-4 animate-panel">
+            <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-gold);">
+                <h3 class="font-black text-base text-amber-400 flex items-center gap-2">
+                    <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                    <span>لائحة أحكام وشروط الإدارة المعتمدة</span>
+                </h3>
+                <button onclick="closeModal('public-bylaws-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="modal-bylaws-full-text" class="text-xs sm:text-sm leading-relaxed whitespace-pre-line max-h-[65vh] overflow-y-auto p-3 rounded-2xl theme-card-inner"></div>
+            <button onclick="closeModal('public-bylaws-modal')" class="w-full py-2.5 rounded-xl btn-gold text-xs">فهمت وأوافق</button>
+        </div>
+    </div>
+
+    <!-- D. نافذة الاستعلام عن حالة الملف -->
+    <div id="recover-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="theme-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-panel">
+            <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-gold);">
+                <h3 class="font-extrabold text-base">الاستعلام عن تسجيل الأسرة</h3>
+                <button onclick="closeModal('recover-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs" style="color: var(--text-secondary);">أدخل رقم الهوية للتحقق من وجود ملف مسجل، أو تواصل مع المدير العام لإعادة تعيين كلمة المرور.</p>
+            <div class="flex gap-2">
+                <input type="text" id="recover-id-input" maxlength="9" placeholder="أدخل رقم الهوية (9 أرقام)" dir="ltr" class="flex-1 px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                <button onclick="handleRecoverAccount()" class="px-4 py-2.5 rounded-xl btn-gold text-xs">فحص</button>
+            </div>
+            <div id="recover-result" class="hidden theme-card-inner rounded-2xl p-3.5 text-xs space-y-1.5"></div>
+        </div>
+    </div>
+
+    <!-- E. نافذة احتياجات أسرتي -->
+    <div id="needs-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="theme-card rounded-3xl w-full max-w-md overflow-hidden my-6 animate-panel">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-gold);">
+                <h3 class="font-extrabold text-base">تسجيل احتياجات أسرتي</h3>
+                <button onclick="closeModal('needs-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+                <form onsubmit="handleNeedsSubmit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">نوع الاحتياج *</label>
+                        <div id="need-types-grid" class="flex flex-wrap gap-2"></div>
+                        <p id="need-types-counter" class="text-[11px] mt-1 font-semibold text-amber-400"></p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">درجة الأهمية *</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="selectNeedPriority('عاجل', this)" class="need-prio-btn py-2 rounded-xl theme-card-inner text-xs font-bold">عاجل</button>
+                            <button type="button" onclick="selectNeedPriority('مهم', this)" class="need-prio-btn py-2 rounded-xl theme-card-inner text-xs font-bold">مهم</button>
+                            <button type="button" onclick="selectNeedPriority('عادي', this)" class="need-prio-btn py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">عادي</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">تفاصيل إضافية</label>
+                        <textarea id="need-notes" rows="3" placeholder="اكتب تفاصيل احتياج أسرتك..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl btn-gold text-sm">إرسال الطلب للإدارة</button>
+                </form>
+                <div id="family-previous-needs" class="pt-3 border-t space-y-2" style="border-color: var(--border-gold);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- F. نافذة الشكاوى -->
+    <div id="complaints-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="theme-card rounded-3xl w-full max-w-md overflow-hidden my-6 animate-panel">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-gold);">
+                <h3 class="font-extrabold text-base">تقديم شكوى أو استفسار</h3>
+                <button onclick="closeModal('complaints-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+                <form onsubmit="handleComplaintSubmit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">تصنيف الشكوى</label>
+                        <select id="comp-type" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                            <option value="توزيع مساعدات">توزيع مساعدات</option>
+                            <option value="خدمات المخيم">خدمات المخيم</option>
+                            <option value="تحديث بيانات">تحديث بيانات</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">نص الشكوى بالتفصيل *</label>
+                        <textarea id="comp-details" rows="3" required placeholder="اكتب شكواك ليطلع عليها المدير العام..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl btn-gold text-sm">إرسال الشكوى</button>
+                </form>
+                <div id="family-previous-complaints" class="pt-3 border-t space-y-2" style="border-color: var(--border-gold);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- G. نافذة تغيير كلمة المرور للعائلة -->
+    <div id="password-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="theme-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-panel">
+            <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-gold);">
+                <h3 class="font-extrabold text-base">تغيير كلمة المرور</h3>
+                <button onclick="closeModal('password-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleChangePassword(event)" class="space-y-3.5">
+                <div class="flex justify-between items-center">
+                    <label class="text-xs font-bold" style="color: var(--text-secondary);">كلمة المرور الجديدة</label>
+                    <button type="button" onclick="suggestStrongPassword()" class="text-[11px] font-bold text-amber-400 underline">اقترح كلمة قوية</button>
+                </div>
+                <input type="text" id="new-password-input" oninput="validatePasswordLive(this.value)" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                <ul class="space-y-1 text-[11px] theme-card-inner p-3 rounded-2xl">
+                    <li id="rule-len" class="text-rose-400">• 8 خانات على الأقل</li>
+                    <li id="rule-upper" class="text-rose-400">• حرف إنجليزي كبير (A-Z)</li>
+                    <li id="rule-lower" class="text-rose-400">• حرف إنجليزي صغير (a-z)</li>
+                    <li id="rule-digit" class="text-rose-400">• رقم واحد على الأقل (0-9)</li>
+                    <li id="rule-symbol" class="text-rose-400">• رمز واحد على الأقل (!@#$%*)</li>
+                </ul>
+                <input type="password" id="confirm-password-input" required placeholder="تأكيد كلمة المرور" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                <button type="submit" class="w-full py-3 rounded-xl btn-gold text-xs">حفظ كلمة المرور في السحابة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- H. نافذة إضافة فرد للعائلة -->
+    <div id="member-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="theme-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-panel">
+            <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-gold);">
+                <h3 class="font-extrabold text-base">إضافة فرد للأسرة</h3>
+                <button onclick="closeModal('member-modal')" class="w-8 h-8 rounded-full theme-card-inner flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSaveMember(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">الاسم الرباعي *</label>
+                    <input type="text" id="mem-fullName" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">رقم الهوية *</label>
+                        <input type="text" id="mem-nationalId" maxlength="9" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono text-right">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">صلة القرابة *</label>
+                        <select id="mem-relation" class="w-full px-3 py-2.5 rounded-xl theme-input text-sm">
+                            <option value="ابن">ابن</option>
+                            <option value="ابنة">ابنة</option>
+                            <option value="زوجة">زوجة</option>
+                            <option value="أب">أب</option>
+                            <option value="أم">أم</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">تاريخ الميلاد *</label>
+                        <input type="date" id="mem-dob" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">الجنس</label>
+                        <select id="mem-gender" class="w-full px-3 py-2.5 rounded-xl theme-input text-sm">
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">الحالة الصحية</label>
+                    <input type="text" id="mem-health" value="سليم" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl btn-gold text-xs">حفظ الفرد</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- قالب الطباعة الرسمي المعتمد (Print Report Template)         -->
+    <!-- ========================================================= -->
+    <div id="print-report-container" class="hidden p-6">
+        <div class="border-b-2 border-black pb-4 mb-4 flex justify-between items-center">
+            <div>
+                <h1 id="print-title" class="text-xl font-bold">كشف بيانات العائلات المعتمد</h1>
+                <p id="print-subtitle" class="text-sm mt-1">إدارة المخيم والحي</p>
+            </div>
+            <div class="text-left text-xs">
+                <p>تاريخ الإصدار: <span id="print-date"></span></p>
+                <p>إجمالي العائلات: <span id="print-total-fam"></span></p>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>كود العائلة</th>
+                    <th>اسم رب الأسرة</th>
+                    <th>رقم الهوية</th>
+                    <th>الجوال</th>
+                    <th>الأفراد</th>
+                    <th>المخيم / المربع</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody id="print-table-body"></tbody>
+        </table>
+        <div class="mt-8 flex justify-between text-xs font-bold pt-4">
+            <div>توقيع المندوب / المدقق: ............................</div>
+            <div>اعتماد المدير العام (<span id="print-manager-sign"></span>): ............................</div>
+        </div>
+    </div>
+
+    <!-- إشعار عائم (Toast) -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-2xl theme-card border-amber-400/50 shadow-2xl flex items-center gap-2.5 text-xs font-bold transition-all duration-300 translate-y-24 opacity-0 pointer-events-none no-print">
+        <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-msg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- الربط الفعلي المباشر بـ Firebase (Firestore + Auth)        -->
+    <!-- ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword, 
+            updatePassword,
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            getDoc,
+            setDoc, 
+            addDoc, 
+            updateDoc, 
+            deleteDoc, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        lucide.createIcons();
+
+        // إعدادات مشروعك الحقيقية في Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDonD7COKLNpg9GHAIE47SKmx2aFj3diPI",
+            authDomain: "mohamed-sh-86378.firebaseapp.com",
+            projectId: "mohamed-sh-86378",
+            storageBucket: "mohamed-sh-86378.firebasestorage.app",
+            messagingSenderId: "827869379974",
+            appId: "1:827869379974:web:2aa01bc0c7bab2efa84007",
+            measurementId: "G-Y1TGS5FS5M"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // الحالة العامة للنظام
+        let siteConfig = {
+            ownerClaimed: false,
+            superAdminUid: '',
+            ownerName: 'المدير العام',
+            ownerUsername: '',
+            siteTitle: 'لجنة المخيم والحي',
+            siteSubtitle: 'بوابة العائلات والإدارة الشاملة',
+            managerDisplayName: 'إدارة اللجنة',
+            supportPhone: '0599000000',
+            address: 'قطاع غزة — المقر الإداري للمخيم والحي',
+            lat: '31.5017',
+            lng: '34.4668',
+            announcementActive: true,
+            announcementText: 'يرجى من جميع العائلات تحديث بيانات أفراد الأسرة وأرقام الهواتف لضمان إدراجهم في الكشوفات الدورية.',
+            regOpen: true,
+            requireApproval: false,
+            allowFamilyEdit: true,
+            maintenanceMode: false,
+            maintenanceMsg: 'الموقع في وضع الصيانة وتدقيق الكشوفات، يرجى العودة لاحقاً.',
+            maxNeedsLimit: 5,
+            bylawsText: '1. يلتزم رب الأسرة بإدخال البيانات الصحيحة والمطابقة للهوية الرسمية.\n2. يمنع تكرار تسجيل نفس الأسرة أو الأفراد بأكثر من ملف.\n3. يخضع صرف المساعدات لمعايير الأولوية وعدد الأفراد والحالات المرضية المعتمدة لدى الإدارة.\n4. يحق للمدير العام تعليق أو إلغاء أي ملف ثبت عدم صحة بياناته.',
+            camps: ['مخيم الشاطئ', 'مخيم جباليا', 'مخيم النصيرات', 'حي الزهور - مربع أ', 'حي الرمال']
+        };
+
+        let familiesList = [];
+        let delegatesList = [];
+        let auditLogsList = [];
+
+        let currentAuthUser = null;
+        let activeFamilyUid = null;
+        let activeAdminSession = null;
+        let selectedNeedTypes = [];
+        let selectedNeedPriority = 'عادي';
+
+        let unsubFamilies = null;
+        let unsubDelegates = null;
+        let unsubLogs = null;
+
+        const NEED_TYPES = [
+            'غذائي', 'صحي / دواء', 'إيواء / خيمة', 'ملابس',
+            'مستلزمات أطفال', 'مستلزمات نسائية', 'نقدي', 'تعليمي',
+            'مياه ونظافة', 'شوادر', 'طرد خضار'
+        ];
+
+        // =========================================================
+        // 1. إدارة حالة الاتصال السحابي والمزامنة
+        // =========================================================
+        function setCloudBadge(status, text) {
+            const badge = document.getElementById('cloud-status-badge');
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-text');
+            label.textContent = text;
+
+            if (status === 'connected') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+            } else if (status === 'error') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+            }
+        }
+
+        function showFirebaseSetupWarning(title, desc) {
+            const box = document.getElementById('firebase-setup-alert');
+            document.getElementById('fb-alert-title').textContent = title;
+            document.getElementById('fb-alert-desc').innerHTML = desc;
+            box.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function handleFirebaseError(err) {
+            console.error("Firebase Error:", err);
+            const code = err?.code || '';
+            if (code === 'auth/operation-not-allowed') {
+                showFirebaseSetupWarning(
+                    'مطلوب تفعيل نظام الدخول (Email/Password) في Firebase',
+                    'اذهب إلى لوحة تحكم Firebase -> <strong>Authentication</strong> -> <strong>Sign-in method</strong> -> فعّل خيار <strong>Email/Password</strong> ثم اضغط Save.'
+                );
+                return 'نظام الدخول غير مفعّل في Firebase Console بعد';
+            }
+            if (code === 'permission-denied') {
+                showFirebaseSetupWarning(
+                    'صلاحيات قاعدة البيانات (Firestore Rules)',
+                    'تأكد من إنشاء قاعدة بيانات <strong>Firestore Database</strong> ونشر قواعد الأمان (Rules) الخاصة بمشروعك.'
+                );
+                return 'تم رفض الوصول بسبب قواعد الأمان في Firestore';
+            }
+            if (code === 'auth/email-already-in-use') {
+                return 'رقم الهوية أو اسم المستخدم مسجل مسبقاً في النظام!';
+            }
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                return 'بيانات الدخول غير صحيحة، تأكد من الرقم وكلمة المرور.';
+            }
+            if (code === 'auth/weak-password') {
+                return 'كلمة المرور ضعيفة، يجب أن تتكون من 6 خانات على الأقل.';
+            }
+            return err?.message || 'حدث خطأ أثناء الاتصال بالسحابة';
+        }
+
+        // الاستماع الفوري لإعدادات الموقع العامة (settings/global)
+        function initGlobalSettingsListener() {
+            const globalRef = doc(db, 'settings', 'global');
+            onSnapshot(globalRef, (snap) => {
+                setCloudBadge('connected', 'متصل بالسحابة');
+                document.getElementById('firebase-setup-alert').classList.add('hidden');
+                if (snap.exists()) {
+                    siteConfig = { ...siteConfig, ...snap.data() };
+                }
+                applySiteConfigToUI();
+                if (activeAdminSession) populateAdminSettingsForms();
+                finishSplash();
+            }, (err) => {
+                setCloudBadge('error', 'بحاجة لتفعيل Firestore');
+                handleFirebaseError(err);
+                applySiteConfigToUI();
+                finishSplash();
+            });
+        }
+
+        function finishSplash() {
+            const splash = document.getElementById('splash-screen');
+            if (!splash.classList.contains('opacity-0')) {
+                splash.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // مراقبة حالة جلسة المستخدم في Firebase Authentication
+        onAuthStateChanged(auth, async (user) => {
+            currentAuthUser = user;
+            if (!user) {
+                activeFamilyUid = null;
+                activeAdminSession = null;
+                if (unsubFamilies) unsubFamilies();
+                if (unsubDelegates) unsubDelegates();
+                if (unsubLogs) unsubLogs();
+                applySiteConfigToUI();
+                return;
+            }
+
+            const email = user.email || '';
+            // 1. إذا كان حساب مدير عام أو مندوب (admin_username@camp.local)
+            if (email.startsWith('admin_')) {
+                const username = email.replace('admin_', '').replace('@camp.local', '');
+                const isOwner = (siteConfig.superAdminUid === user.uid) || (siteConfig.ownerUsername === username);
+                activeAdminSession = {
+                    uid: user.uid,
+                    username,
+                    name: isOwner ? (siteConfig.ownerName || username) : username,
+                    role: isOwner ? 'super_admin' : 'delegate',
+                    permissions: isOwner ? 'all' : 'مندوب ميداني'
+                };
+                subscribeAdminCollections();
+                showSuperAdminDashboard();
+            } 
+            // 2. إذا كان حساب عائلة (fam_nationalId@camp.local)
+            else if (email.startsWith('fam_')) {
+                activeFamilyUid = user.uid;
+                subscribeSingleFamily(user.uid);
+            }
+        });
+
+        function subscribeSingleFamily(uid) {
+            if (unsubFamilies) unsubFamilies();
+            unsubFamilies = onSnapshot(doc(db, 'families', uid), (snap) => {
+                if (!snap.exists()) {
+                    showToast('لم يتم العثور على بيانات الملف، يرجى التواصل مع الإدارة', 'error');
+                    return;
+                }
+                const famData = { uid: snap.id, ...snap.data() };
+                if (famData.status === 'موقوف') {
+                    showToast('تم تعليق هذا الملف بقرار من المدير العام', 'error');
+                    logoutSession();
+                    return;
+                }
+                familiesList = [famData];
+                document.getElementById('maintenance-screen').classList.add('hidden');
+                document.getElementById('family-auth-view').classList.add('hidden');
+                document.getElementById('super-admin-view').classList.add('hidden');
+                document.getElementById('family-dashboard-view').classList.remove('hidden');
+                renderFamilyDashboard();
+            }, (err) => {
+                showToast(handleFirebaseError(err), 'error');
+            });
+        }
+
+        function subscribeAdminCollections() {
+            if (unsubFamilies) unsubFamilies();
+            unsubFamilies = onSnapshot(collection(db, 'families'), (snap) => {
+                const arr = [];
+                snap.forEach(d => arr.push({ uid: d.id, ...d.data() }));
+                familiesList = arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAdminDashboard();
+            }, (err) => showToast(handleFirebaseError(err), 'error'));
+
+            if (unsubDelegates) unsubDelegates();
+            unsubDelegates = onSnapshot(collection(db, 'delegates'), (snap) => {
+                const arr = [];
+                snap.forEach(d => arr.push({ uid: d.id, ...d.data() }));
+                delegatesList = arr;
+                renderAdminDelegates();
+            });
+
+            if (unsubLogs) unsubLogs();
+            unsubLogs = onSnapshot(collection(db, 'auditLogs'), (snap) => {
+                const arr = [];
+                snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+                auditLogsList = arr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                renderAdminAuditLogs();
+            });
+        }
+
+        async function logAuditAction(actionText) {
+            const actor = activeAdminSession ? activeAdminSession.name : 'النظام';
+            try {
+                await addDoc(collection(db, 'auditLogs'), {
+                    actor,
+                    action: actionText,
+                    timestamp: Date.now()
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        // =========================================================
+        // 2. تطبيق أحكام وهوية الموقع على الواجهة
+        // =========================================================
+        function applySiteConfigToUI() {
+            document.title = `${siteConfig.siteTitle} | بوابة العائلات والإدارة`;
+            document.getElementById('splash-site-title').textContent = siteConfig.siteTitle;
+            document.getElementById('header-site-title').textContent = siteConfig.siteTitle;
+            document.getElementById('header-site-subtitle').textContent = siteConfig.siteSubtitle;
+            document.getElementById('auth-committee-heading').textContent = siteConfig.siteTitle;
+            document.getElementById('auth-location-sub').innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i><span>${escapeHTML(siteConfig.address)}</span>`;
+            document.getElementById('public-address-text').textContent = siteConfig.address;
+            document.getElementById('public-manager-name').textContent = siteConfig.managerDisplayName || siteConfig.ownerName;
+            document.getElementById('public-support-phone').textContent = siteConfig.supportPhone;
+            document.getElementById('public-maps-link').href = `https://maps.google.com/?q=${siteConfig.lat},${siteConfig.lng}`;
+
+            const banner = document.getElementById('global-announcement-banner');
+            if (siteConfig.announcementActive && siteConfig.announcementText) {
+                banner.classList.remove('hidden');
+                document.getElementById('global-announcement-text').textContent = siteConfig.announcementText;
+                document.getElementById('global-announcement-date').textContent = new Date().toLocaleDateString('ar-EG');
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            const maintScreen = document.getElementById('maintenance-screen');
+            const famAuthView = document.getElementById('family-auth-view');
+            if (siteConfig.maintenanceMode && !activeAdminSession) {
+                maintScreen.classList.remove('hidden');
+                famAuthView.classList.add('hidden');
+                document.getElementById('family-dashboard-view').classList.add('hidden');
+                document.getElementById('maintenance-message-display').textContent = siteConfig.maintenanceMsg;
+            } else if (!activeAdminSession && !activeFamilyUid) {
+                maintScreen.classList.add('hidden');
+                famAuthView.classList.remove('hidden');
+            }
+
+            const regWrapper = document.getElementById('register-action-wrapper');
+            if (siteConfig.regOpen) {
+                regWrapper.innerHTML = `
+                    <button type="button" onclick="openRegisterModal()" class="w-full py-3 rounded-xl theme-card-inner hover:border-amber-400/60 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>
+                        <span>تسجيل كعائلة جديدة</span>
+                    </button>
+                `;
+            } else {
+                regWrapper.innerHTML = `
+                    <div class="w-full py-3 px-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold text-center">
+                        تم إغلاق باب تسجيل العائلات الجديدة مؤقتاً بقرار من المدير العام
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-bylaws-full-text').textContent = siteConfig.bylawsText;
+            document.getElementById('fam-bylaws-preview').textContent = siteConfig.bylawsText;
+
+            populateCampsSelects();
+            lucide.createIcons();
+        }
+
+        function populateCampsSelects() {
+            const camps = siteConfig.camps || [];
+            const optionsHTML = camps.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+            const regZone = document.getElementById('reg-zone');
+            if (regZone) regZone.innerHTML = optionsHTML;
+            const editZone = document.getElementById('edit-zone');
+            if (editZone) editZone.innerHTML = optionsHTML;
+            const admFilterCamp = document.getElementById('adm-filter-camp');
+            if (admFilterCamp) {
+                const prev = admFilterCamp.value;
+                admFilterCamp.innerHTML = `<option value="all">جميع المخيمات والمناطق</option>` + optionsHTML;
+                if ([...camps, 'all'].includes(prev)) admFilterCamp.value = prev;
+            }
+        }
+
+        // =========================================================
+        // 3. تفعيل ودخول المدير العام والمالك الحصري (Super Admin)
+        // =========================================================
+        window.openSuperAdminEntry = function() {
+            if (activeAdminSession) {
+                showSuperAdminDashboard();
+                return;
+            }
+
+            const setupForm = document.getElementById('owner-setup-form');
+            const loginForm = document.getElementById('owner-login-form');
+
+            if (!siteConfig.ownerClaimed) {
+                document.getElementById('sa-modal-title').textContent = 'تعيين المالك والمدير العام الحصري';
+                document.getElementById('sa-modal-sub').textContent = 'خطوة التأسيس الأولى في السحابة';
+                setupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            } else {
+                document.getElementById('sa-modal-title').textContent = 'دخول المدير العام والمشرفين';
+                document.getElementById('sa-modal-sub').textContent = `المالك المسجل: ${siteConfig.ownerName}`;
+                setupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+            openModal('super-admin-modal');
+        };
+
+        window.handleClaimOwnership = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-claim-submit');
+            btn.disabled = true;
+
+            const name = document.getElementById('setup-ownerName').value.trim();
+            const username = document.getElementById('setup-ownerUser').value.trim().toLowerCase();
+            const password = document.getElementById('setup-ownerPass').value;
+            const internalEmail = `admin_${username}@camp.local`;
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, internalEmail, password);
+                siteConfig.ownerClaimed = true;
+                siteConfig.superAdminUid = cred.user.uid;
+                siteConfig.ownerName = name;
+                siteConfig.managerDisplayName = name;
+                siteConfig.ownerUsername = username;
+
+                await setDoc(doc(db, 'settings', 'global'), siteConfig);
+                closeModal('super-admin-modal');
+                await logAuditAction(`تفعيل ملكية الموقع السحابية باسم المدير العام: ${name}`);
+                showToast(`تم تفعيل ملكيتك للموقع بنجاح، مرحباً بك ${name}`);
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.handleAdminLogin = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-admin-login-submit');
+            btn.disabled = true;
+
+            const username = document.getElementById('admin-login-user').value.trim().toLowerCase();
+            const password = document.getElementById('admin-login-pass').value;
+            const internalEmail = `admin_${username}@camp.local`;
+
+            try {
+                await signInWithEmailAndPassword(auth, internalEmail, password);
+                closeModal('super-admin-modal');
+                await logAuditAction(`تسجيل دخول إداري (${username})`);
+                showToast('تم تسجيل الدخول إلى غرفة التحكم بنجاح');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        function showSuperAdminDashboard() {
+            document.getElementById('maintenance-screen').classList.add('hidden');
+            document.getElementById('family-auth-view').classList.add('hidden');
+            document.getElementById('family-dashboard-view').classList.add('hidden');
+            document.getElementById('super-admin-view').classList.remove('hidden');
+
+            document.getElementById('admin-welcome-name').textContent = activeAdminSession.name;
+            document.getElementById('admin-role-badge').textContent = activeAdminSession.role === 'super_admin' ? 'المدير العام والمالك' : 'مندوب معتمد';
+
+            populateAdminSettingsForms();
+            renderAdminDashboard();
+            lucide.createIcons();
+        }
+
+        window.logoutSession = async function() {
+            await signOut(auth);
+            document.getElementById('super-admin-view').classList.add('hidden');
+            document.getElementById('family-dashboard-view').classList.add('hidden');
+            applySiteConfigToUI();
+            showToast('تم تسجيل الخروج بأمان');
+        };
+
+        window.switchMainView = function(view) {
+            if (view === 'family-auth') {
+                if (activeFamilyUid) {
+                    document.getElementById('family-dashboard-view').classList.remove('hidden');
+                } else {
+                    document.getElementById('super-admin-view').classList.add('hidden');
+                    applySiteConfigToUI();
+                }
+            }
+        };
+
+        window.switchAdminTab = function(tab) {
+            const tabs = ['families', 'rules', 'locations', 'files', 'requests', 'team'];
+            tabs.forEach(t => {
+                document.getElementById(`apanel-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`atab-${t}`);
+                if (t === tab) {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shrink-0 flex items-center gap-1.5';
+                    btn.style.color = '';
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5';
+                    btn.style.color = 'var(--text-secondary)';
+                }
+            });
+            lucide.createIcons();
+        };
+
+        // =========================================================
+        // 4. حفظ إعدادات الأحكام والموقع الجغرافي في السحابة
+        // =========================================================
+        function populateAdminSettingsForms() {
+            document.getElementById('rule-regOpen').checked = Boolean(siteConfig.regOpen);
+            document.getElementById('rule-requireApproval').checked = Boolean(siteConfig.requireApproval);
+            document.getElementById('rule-allowFamilyEdit').checked = Boolean(siteConfig.allowFamilyEdit);
+            document.getElementById('rule-maintenanceMode').checked = Boolean(siteConfig.maintenanceMode);
+            document.getElementById('rule-maxNeeds').value = siteConfig.maxNeedsLimit || 5;
+            document.getElementById('rule-maintenanceMsg').value = siteConfig.maintenanceMsg || '';
+            document.getElementById('rule-bylawsText').value = siteConfig.bylawsText || '';
+
+            document.getElementById('loc-siteTitle').value = siteConfig.siteTitle || '';
+            document.getElementById('loc-siteSubtitle').value = siteConfig.siteSubtitle || '';
+            document.getElementById('loc-managerName').value = siteConfig.managerDisplayName || '';
+            document.getElementById('loc-supportPhone').value = siteConfig.supportPhone || '';
+            document.getElementById('loc-address').value = siteConfig.address || '';
+            document.getElementById('loc-lat').value = siteConfig.lat || '';
+            document.getElementById('loc-lng').value = siteConfig.lng || '';
+            document.getElementById('adm-map-preview-link').href = `https://maps.google.com/?q=${siteConfig.lat},${siteConfig.lng}`;
+            document.getElementById('loc-announcementActive').checked = Boolean(siteConfig.announcementActive);
+            document.getElementById('loc-announcementText').value = siteConfig.announcementText || '';
+
+            renderAdminCampsGrid();
+        }
+
+        window.saveSiteRules = async function(e) {
+            e.preventDefault();
+            try {
+                siteConfig.regOpen = document.getElementById('rule-regOpen').checked;
+                siteConfig.requireApproval = document.getElementById('rule-requireApproval').checked;
+                siteConfig.allowFamilyEdit = document.getElementById('rule-allowFamilyEdit').checked;
+                siteConfig.maintenanceMode = document.getElementById('rule-maintenanceMode').checked;
+                siteConfig.maxNeedsLimit = Math.min(12, Math.max(1, Number(document.getElementById('rule-maxNeeds').value) || 5));
+                siteConfig.maintenanceMsg = document.getElementById('rule-maintenanceMsg').value.trim();
+                siteConfig.bylawsText = document.getElementById('rule-bylawsText').value.trim();
+
+                await setDoc(doc(db, 'settings', 'global'), siteConfig);
+                await logAuditAction('تحديث أحكام وقواعد تشغيل الموقع');
+                showToast('تم اعتماد وحفظ القواعد في السحابة فوراً');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        window.saveSiteIdentityAndLocation = async function(e) {
+            e.preventDefault();
+            try {
+                siteConfig.siteTitle = document.getElementById('loc-siteTitle').value.trim();
+                siteConfig.siteSubtitle = document.getElementById('loc-siteSubtitle').value.trim();
+                siteConfig.managerDisplayName = document.getElementById('loc-managerName').value.trim();
+                siteConfig.supportPhone = document.getElementById('loc-supportPhone').value.trim();
+                siteConfig.address = document.getElementById('loc-address').value.trim();
+                siteConfig.lat = document.getElementById('loc-lat').value.trim() || '31.5017';
+                siteConfig.lng = document.getElementById('loc-lng').value.trim() || '34.4668';
+                siteConfig.announcementActive = document.getElementById('loc-announcementActive').checked;
+                siteConfig.announcementText = document.getElementById('loc-announcementText').value.trim();
+
+                await setDoc(doc(db, 'settings', 'global'), siteConfig);
+                await logAuditAction('تحديث هوية الموقع والمقر الجغرافي');
+                showToast('تم حفظ الهوية والموقع الجغرافي في السحابة');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        function renderAdminCampsGrid() {
+            const box = document.getElementById('adm-camps-grid');
+            box.innerHTML = (siteConfig.camps || []).map((c, idx) => `
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card-inner text-xs font-bold">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>${escapeHTML(c)}</span>
+                    <button type="button" onclick="removeCampZone(${idx})" class="text-rose-400 hover:text-rose-300 mr-1" title="حذف المنطقة">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </span>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        window.handleAddCampZone = async function(e) {
+            e.preventDefault();
+            const val = document.getElementById('new-camp-name').value.trim();
+            if (!val || siteConfig.camps.includes(val)) return;
+            try {
+                siteConfig.camps.push(val);
+                await setDoc(doc(db, 'settings', 'global'), siteConfig);
+                document.getElementById('new-camp-name').value = '';
+                await logAuditAction(`إضافة منطقة/مخيم جديد: ${val}`);
+                showToast('تمت إضافة المنطقة بنجاح');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        window.removeCampZone = async function(idx) {
+            try {
+                const removed = siteConfig.camps[idx];
+                siteConfig.camps.splice(idx, 1);
+                await setDoc(doc(db, 'settings', 'global'), siteConfig);
+                await logAuditAction(`حذف منطقة/مخيم: ${removed}`);
+                showToast('تم حذف المنطقة');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        // =========================================================
+        // 5. إدارة العائلات، المساعدات، الطلبات، والشكاوى للمدير
+        // =========================================================
+        function renderAdminDashboard() {
+            const totalMembers = familiesList.reduce((sum, f) => sum + Number(f.totalMembers || 0), 0);
+            const pendingCount = familiesList.filter(f => f.status === 'قيد المراجعة').length;
+            const totalNeedsCount = familiesList.reduce((sum, f) => sum + (f.needs || []).length, 0);
+
+            document.getElementById('adm-stat-families').textContent = familiesList.length;
+            document.getElementById('adm-stat-members').textContent = totalMembers;
+            document.getElementById('adm-stat-pending').textContent = pendingCount;
+            document.getElementById('adm-stat-needs').textContent = totalNeedsCount;
+            document.getElementById('adm-stat-camps').textContent = (siteConfig.camps || []).length;
+
+            const targetSel = document.getElementById('adm-aid-target-family');
+            if (targetSel) {
+                targetSel.innerHTML = familiesList.map(f => `<option value="${f.uid}">${escapeHTML(f.headName)} (${f.familyCode})</option>`).join('');
+            }
+
+            renderAdminFamilies();
+            renderAdminRequests();
+            lucide.createIcons();
+        }
+
+        window.renderAdminFamilies = function() {
+            const q = (document.getElementById('adm-search-families').value || '').trim().toLowerCase();
+            const campF = document.getElementById('adm-filter-camp').value;
+            const statusF = document.getElementById('adm-filter-status').value;
+
+            const filtered = familiesList.filter(f => {
+                const matchQ = !q || (f.headName || '').toLowerCase().includes(q) || (f.familyCode || '').toLowerCase().includes(q) || (f.headId || '').includes(q) || (f.currentAddress || '').toLowerCase().includes(q);
+                const matchCamp = campF === 'all' || f.zone === campF;
+                const matchStatus = statusF === 'all' || (f.status || 'معتمد') === statusF;
+                return matchQ && matchCamp && matchStatus;
+            });
+
+            const container = document.getElementById('adm-families-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="theme-card rounded-2xl p-8 text-center text-xs" style="color: var(--text-secondary);">لا توجد عائلات مسجلة مطابقة لخيارات البحث.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(f => {
+                const st = f.status || 'معتمد';
+                const stBadge = st === 'معتمد'
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">معتمد</span>`
+                    : st === 'قيد المراجعة'
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">قيد المراجعة</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 text-[11px] font-bold">موقوف</span>`;
+
+                return `
+                    <div class="theme-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 font-mono text-xs font-extrabold">${f.familyCode}</span>
+                                <h4 class="font-extrabold text-sm">${escapeHTML(f.headName)}</h4>
+                                ${stBadge}
+                            </div>
+                            <p class="text-xs" style="color: var(--text-secondary);">
+                                هوية: <span class="font-mono">${escapeHTML(f.headId)}</span> | جوال: <span class="font-mono">${escapeHTML(f.phonePrimary || '—')}</span> | أفراد: <strong>${f.totalMembers}</strong> | المنطقة: <strong class="text-amber-400">${escapeHTML(f.zone || '—')}</strong>
+                            </p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">المساعدات المستلمة: <strong>${(f.aids || []).length}</strong> | الأفراد المضافون: <strong>${(f.members || []).length}</strong></p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${st !== 'معتمد' ? `<button onclick="changeFamilyStatus('${f.uid}', 'معتمد')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">اعتماد</button>` : ''}
+                            ${st === 'معتمد' ? `<button onclick="changeFamilyStatus('${f.uid}', 'موقوف')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-400 text-xs font-bold">تعليق</button>` : ''}
+                            <button onclick="adminDeleteFamily('${f.uid}')" class="p-2 rounded-xl bg-rose-500/15 text-rose-400 hover:bg-rose-500/25" title="حذف السجل">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        };
+
+        window.changeFamilyStatus = async function(uid, newStatus) {
+            const fam = familiesList.find(f => f.uid === uid);
+            if (!fam) return;
+            try {
+                await updateDoc(doc(db, 'families', uid), { status: newStatus });
+                await logAuditAction(`تغيير حالة العائلة (${fam.headName}) إلى: ${newStatus}`);
+                showToast(`تم تحديث حالة العائلة إلى ${newStatus}`);
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        window.adminDeleteFamily = async function(uid) {
+            const fam = familiesList.find(f => f.uid === uid);
+            if (!fam) return;
+            try {
+                await deleteDoc(doc(db, 'families', uid));
+                await logAuditAction(`حذف سجل العائلة: ${fam.headName} (${fam.familyCode})`);
+                showToast('تم حذف سجل العائلة من السحابة');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        window.handleAdminDistributeAid = async function(e) {
+            e.preventDefault();
+            const uid = document.getElementById('adm-aid-target-family').value;
+            const title = document.getElementById('adm-aid-title').value.trim();
+            const qty = document.getElementById('adm-aid-qty').value.trim();
+            const org = document.getElementById('adm-aid-org').value.trim();
+            const fam = familiesList.find(f => f.uid === uid);
+            if (!fam) return;
+
+            const newAid = {
+                id: 'aid-' + Date.now(),
+                title,
+                quantity: qty,
+                organization: org,
+                date: new Date().toISOString().slice(0, 10)
+            };
+            const updatedAids = [newAid, ...(fam.aids || [])];
+
+            try {
+                await updateDoc(doc(db, 'families', uid), { aids: updatedAids });
+                document.getElementById('adm-aid-title').value = '';
+                await logAuditAction(`صرف مساعدة (${title} - ${qty}) لعائلة ${fam.headName}`);
+                showToast(`تم توثيق صرف "${title}" في ملف العائلة`);
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        function renderAdminRequests() {
+            const allNeeds = [];
+            const allComplaints = [];
+            familiesList.forEach(fam => {
+                (fam.needs || []).forEach((n, idx) => allNeeds.push({ ...n, famUid: fam.uid, familyCode: fam.familyCode, headName: fam.headName, idx }));
+                (fam.complaints || []).forEach((c, idx) => allComplaints.push({ ...c, famUid: fam.uid, familyCode: fam.familyCode, headName: fam.headName, idx }));
+            });
+
+            const needsBox = document.getElementById('adm-needs-container');
+            needsBox.innerHTML = allNeeds.length === 0
+                ? `<p class="text-xs text-center py-4" style="color: var(--text-secondary);">لا توجد طلبات احتياج.</p>`
+                : allNeeds.map(n => `
+                    <div class="theme-card-inner rounded-2xl p-3.5 text-xs space-y-2">
+                        <div class="flex justify-between">
+                            <span><strong class="text-amber-400 font-mono">${n.familyCode}</strong> — ${escapeHTML(n.headName)}</span>
+                            <span class="font-bold text-rose-400">${escapeHTML(n.priority)}</span>
+                        </div>
+                        <p class="font-bold text-emerald-400">${(n.types || []).join('، ')}</p>
+                        ${n.notes ? `<p style="color: var(--text-secondary);">${escapeHTML(n.notes)}</p>` : ''}
+                        <div class="flex gap-2">
+                            <input type="text" id="r-need-${n.famUid}-${n.idx}" value="${escapeHTML(n.adminReply || '')}" placeholder="رد الإدارة..." class="flex-1 px-2.5 py-1.5 rounded-lg theme-input text-xs">
+                            <button onclick="replyToFamilyItem('${n.famUid}', 'needs', ${n.idx})" class="px-3 py-1.5 rounded-lg btn-gold text-xs">رد</button>
+                        </div>
+                    </div>
+                `).join('');
+
+            const compBox = document.getElementById('adm-complaints-container');
+            compBox.innerHTML = allComplaints.length === 0
+                ? `<p class="text-xs text-center py-4" style="color: var(--text-secondary);">لا توجد شكاوى واردة.</p>`
+                : allComplaints.map(c => `
+                    <div class="theme-card-inner rounded-2xl p-3.5 text-xs space-y-2">
+                        <div class="flex justify-between">
+                            <span><strong class="text-amber-400 font-mono">${c.familyCode}</strong> — ${escapeHTML(c.headName)}</span>
+                            <span class="font-bold text-orange-400">${escapeHTML(c.type)}</span>
+                        </div>
+                        <p style="color: var(--text-secondary);">${escapeHTML(c.details)}</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="r-comp-${c.famUid}-${c.idx}" value="${escapeHTML(c.adminReply || '')}" placeholder="اكتب الرد للعائلة..." class="flex-1 px-2.5 py-1.5 rounded-lg theme-input text-xs">
+                            <button onclick="replyToFamilyItem('${c.famUid}', 'complaints', ${c.idx})" class="px-3 py-1.5 rounded-lg btn-gold text-xs">إرسال</button>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        window.replyToFamilyItem = async function(famUid, field, idx) {
+            const fam = familiesList.find(f => f.uid === famUid);
+            if (!fam) return;
+            const inputId = field === 'needs' ? `r-need-${famUid}-${idx}` : `r-comp-${famUid}-${idx}`;
+            const replyText = document.getElementById(inputId).value.trim();
+            const arr = [...(fam[field] || [])];
+            if (arr[idx]) {
+                arr[idx].adminReply = replyText;
+                arr[idx].status = 'تم الرد';
+                await updateDoc(doc(db, 'families', famUid), { [field]: arr });
+                showToast('تم إرسال الرد لبوابة العائلة');
+            }
+        };
+
+        // المندوبون وسجل الرقابة
+        window.handleAddDelegate = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('del-name').value.trim();
+            const username = document.getElementById('del-username').value.trim().toLowerCase();
+            const password = document.getElementById('del-password').value;
+            const role = document.getElementById('del-role').value;
+
+            try {
+                // حفظ سجل المندوب في Firestore (يتم تفعيل دخوله عبر admin_<username>@camp.local)
+                await addDoc(collection(db, 'delegates'), { name, username, role, createdAt: Date.now() });
+                e.target.reset();
+                await logAuditAction(`إضافة مندوب جديد: ${name} (${username})`);
+                showToast('تم تسجيل بيانات المندوب في السحابة');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        function renderAdminDelegates() {
+            const box = document.getElementById('adm-delegates-list');
+            if (!box) return;
+            box.innerHTML = delegatesList.map(d => `
+                <div class="theme-card-inner rounded-2xl p-3 flex items-center justify-between text-xs">
+                    <div>
+                        <strong>${escapeHTML(d.name)}</strong> — <span class="font-mono text-amber-400">${escapeHTML(d.username)}</span>
+                        <span class="mr-2 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold">${escapeHTML(d.role)}</span>
+                    </div>
+                    <button onclick="deleteDelegate('${d.uid}')" class="text-rose-400 hover:underline font-bold">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        window.deleteDelegate = async function(uid) {
+            await deleteDoc(doc(db, 'delegates', uid));
+            showToast('تم حذف سجل المندوب');
+        };
+
+        function renderAdminAuditLogs() {
+            const box = document.getElementById('adm-audit-logs-list');
+            if (!box) return;
+            box.innerHTML = auditLogsList.slice(0, 30).map(l => `
+                <div class="theme-card-inner rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
+                    <span><strong class="text-amber-400">${escapeHTML(l.actor)}:</strong> ${escapeHTML(l.action)}</span>
+                    <span class="text-[10px] font-mono" style="color: var(--text-muted);">${new Date(l.timestamp).toLocaleTimeString('ar-EG')}</span>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================
+        // 6. النسخ الاحتياطي، Excel، والطباعة الرسمية
+        // =========================================================
+        window.exportFullSystemBackup = function() {
+            const backupPayload = {
+                exportedAt: new Date().toISOString(),
+                projectId: firebaseConfig.projectId,
+                siteConfig,
+                familiesList,
+                delegatesList
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `نسخة_احتياطية_المخيم_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            logAuditAction('تصدير نسخة احتياطية كاملة للموقع (JSON)');
+            showToast('تم تحميل النسخة الاحتياطية الكاملة');
+        };
+
+        window.importSystemBackup = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(ev) {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (data.siteConfig) {
+                        siteConfig = { ...siteConfig, ...data.siteConfig };
+                        await setDoc(doc(db, 'settings', 'global'), siteConfig);
+                    }
+                    if (Array.isArray(data.familiesList)) {
+                        for (const fam of data.familiesList) {
+                            if (fam.uid) {
+                                await setDoc(doc(db, 'families', fam.uid), fam);
+                            }
+                        }
+                    }
+                    await logAuditAction('استعادة بيانات الموقع من نسخة احتياطية');
+                    showToast('تمت استعادة النسخة الاحتياطية ومزامنتها مع السحابة');
+                } catch (err) {
+                    showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.exportAllExcelCSV = function() {
+            const headers = ['كود العائلة', 'اسم رب الأسرة', 'رقم الهوية', 'الجوال', 'عدد الأفراد', 'المخيم/المنطقة', 'السكن الحالي', 'الحالة'];
+            const rows = familiesList.map(f => [
+                f.familyCode,
+                `"${(f.headName || '').replace(/"/g, '""')}"`,
+                f.headId || '',
+                f.phonePrimary || '',
+                f.totalMembers || 1,
+                `"${(f.zone || '').replace(/"/g, '""')}"`,
+                `"${(f.currentAddress || '').replace(/"/g, '""')}"`,
+                f.status || 'معتمد'
+            ]);
+            const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `كشف_عائلات_المخيم_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير ملف Excel بنجاح');
+        };
+
+        window.printOfficialReport = function() {
+            document.getElementById('print-title').textContent = `كشف بيانات العائلات المعتمد — ${siteConfig.siteTitle}`;
+            document.getElementById('print-subtitle').textContent = siteConfig.address;
+            document.getElementById('print-date').textContent = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('print-total-fam').textContent = familiesList.length;
+            document.getElementById('print-manager-sign').textContent = siteConfig.managerDisplayName || siteConfig.ownerName;
+
+            document.getElementById('print-table-body').innerHTML = familiesList.map((f, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${f.familyCode}</td>
+                    <td>${escapeHTML(f.headName)}</td>
+                    <td>${escapeHTML(f.headId)}</td>
+                    <td>${escapeHTML(f.phonePrimary || '—')}</td>
+                    <td>${f.totalMembers || 1}</td>
+                    <td>${escapeHTML(f.zone || '—')}</td>
+                    <td>${escapeHTML(f.status || 'معتمد')}</td>
+                </tr>
+            `).join('');
+
+            window.print();
+        };
+
+        window.scanDuplicateNationalIds = function() {
+            const seen = new Map();
+            const dups = [];
+            familiesList.forEach(f => {
+                if (seen.has(f.headId)) dups.push(f.headId);
+                seen.set(f.headId, f.headName);
+            });
+            if (dups.length === 0) {
+                showToast('قاعدة البيانات سليمة 100% — لا يوجد أي تكرار في أرقام الهوية');
+            } else {
+                showToast(`تم اكتشاف ${dups.length} رقم هوية مكرر: ${dups.join(', ')}`, 'error');
+            }
+        };
+
+        window.approveAllPendingFamilies = async function() {
+            const pending = familiesList.filter(f => f.status === 'قيد المراجعة');
+            if (pending.length === 0) {
+                showToast('لا توجد عائلات بانتظار الاعتماد حالياً');
+                return;
+            }
+            for (const fam of pending) {
+                await updateDoc(doc(db, 'families', fam.uid), { status: 'معتمد' });
+            }
+            await logAuditAction(`اعتماد جماعي لعدد (${pending.length}) عائلة`);
+            showToast(`تم اعتماد ${pending.length} عائلة بنجاح`);
+        };
+
+        // =========================================================
+        // 7. بوابة العائلة (تسجيل سحابي، دخول، عرض وتعديل)
+        // =========================================================
+        window.openRegisterModal = function() {
+            openModal('register-modal');
+        };
+
+        window.handleRegisterFamily = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-reg-family-submit');
+            btn.disabled = true;
+
+            const headId = document.getElementById('reg-headId').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const internalEmail = `fam_${headId}@camp.local`;
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, internalEmail, password);
+                const newCode = `Z-${Math.floor(100000 + Math.random() * 900000)}`;
+                const initialStatus = siteConfig.requireApproval ? 'قيد المراجعة' : 'معتمد';
+
+                const newFam = {
+                    familyCode: newCode,
+                    status: initialStatus,
+                    headName: document.getElementById('reg-headName').value.trim(),
+                    headId: headId,
+                    headDob: '',
+                    phonePrimary: document.getElementById('reg-phone').value.trim(),
+                    totalMembers: Number(document.getElementById('reg-membersCount').value) || 1,
+                    zone: document.getElementById('reg-zone').value || 'غير مصنفة',
+                    members: [],
+                    aids: [],
+                    needs: [],
+                    complaints: [],
+                    createdAt: Date.now()
+                };
+
+                await setDoc(doc(db, 'families', cred.user.uid), newFam);
+                closeModal('register-modal');
+                showToast(`تم تسجيل أسرتك بنجاح! كود العائلة: ${newCode}`);
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.handleFamilyLogin = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-family-login-submit');
+            btn.disabled = true;
+
+            const nationalId = document.getElementById('login-national-id').value.trim();
+            const password = document.getElementById('login-password').value;
+            const internalEmail = `fam_${nationalId}@camp.local`;
+
+            try {
+                await signInWithEmailAndPassword(auth, internalEmail, password);
+                showToast('تم تسجيل الدخول إلى ملف العائلة بنجاح');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.handleRecoverAccount = function() {
+            const idVal = document.getElementById('recover-id-input').value.trim();
+            const res = document.getElementById('recover-result');
+            res.classList.remove('hidden');
+            if (/^[0-9]{9}$/.test(idVal)) {
+                res.innerHTML = `<p class="text-amber-400 font-bold">رقم الهوية صحيح. أدخله في شاشة الدخول مع كلمة المرور الخاصة بك، أو تواصل مع المدير العام على الرقم: <span class="font-mono" dir="ltr">${escapeHTML(siteConfig.supportPhone)}</span></p>`;
+            } else {
+                res.innerHTML = `<p class="text-rose-400 font-bold">يرجى إدخال رقم هوية مكون من 9 أرقام.</p>`;
+            }
+        };
+
+        function getActiveFamily() {
+            return familiesList[0];
+        }
+
+        function calculateExactAge(dob) {
+            if (!dob) return '';
+            const b = new Date(dob);
+            const n = new Date();
+            if (isNaN(b.getTime()) || b > n) return '';
+            let y = n.getFullYear() - b.getFullYear();
+            let m = n.getMonth() - b.getMonth();
+            if (n.getDate() < b.getDate()) m--;
+            if (m < 0) { y--; m += 12; }
+            return `العمر: ${y} سنة و${m} شهر`;
+        }
+
+        function renderFamilyDashboard() {
+            const fam = getActiveFamily();
+            if (!fam) return;
+
+            const st = fam.status || 'معتمد';
+            const pill = document.getElementById('fam-approval-pill');
+            pill.textContent = st === 'معتمد' ? 'حساب معتمد ✓' : 'بانتظار اعتماد المدير العام';
+            pill.className = st === 'معتمد'
+                ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                : 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+
+            document.getElementById('fam-welcome-name').textContent = fam.headName;
+            document.getElementById('fam-avatar-letter').textContent = (fam.headName || 'ع').charAt(0);
+            document.getElementById('fam-badge-code').textContent = fam.familyCode;
+            document.getElementById('fam-badge-zone').textContent = fam.zone || 'غير مصنفة';
+            document.getElementById('fam-badge-members').textContent = `${(fam.members || []).length} فرد مسجل`;
+
+            const filled = [fam.headName, fam.headId, fam.headDob, fam.phonePrimary, fam.wifeName, fam.originalGov, fam.currentAddress].filter(Boolean).length;
+            const pct = Math.min(100, Math.round((filled / 7) * 70) + ((fam.members || []).length > 0 ? 30 : 0));
+            document.getElementById('fam-badge-completion').textContent = `الملف ${pct}%`;
+            document.getElementById('completion-ring-percent').textContent = `${pct}%`;
+            document.getElementById('completion-ring-circle').style.strokeDashoffset = 251.2 - (pct / 100) * 251.2;
+            document.getElementById('completion-bar-fill').style.width = `${pct}%`;
+
+            const editBtn = document.getElementById('btn-enable-fam-edit');
+            const editNote = document.getElementById('fam-edit-permission-note');
+            if (siteConfig.allowFamilyEdit) {
+                editBtn.classList.remove('hidden');
+                editNote.textContent = 'التعديل متاح لك وفق صلاحيات الإدارة';
+            } else {
+                editBtn.classList.add('hidden');
+                editNote.textContent = 'تم قفل تعديل البيانات الأساسية بقرار من المدير العام';
+            }
+
+            const aids = fam.aids || [];
+            document.getElementById('aid-total-count').textContent = aids.length;
+            const mPrefix = new Date().toISOString().slice(0, 7);
+            document.getElementById('aid-month-count').textContent = aids.filter(a => (a.date || '').startsWith(mPrefix)).length;
+
+            const timeline = document.getElementById('aid-timeline-container');
+            timeline.innerHTML = aids.length === 0
+                ? `<div class="theme-card-inner rounded-2xl p-5 text-center text-xs" style="color: var(--text-secondary);">لا توجد مساعدات مسجلة حتى الآن.</div>`
+                : aids.map(a => `
+                    <div class="theme-card-inner rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <h4 class="font-black text-sm">${escapeHTML(a.title)} <span class="text-xs text-emerald-400">(${escapeHTML(a.quantity || '1')})</span></h4>
+                            <p class="text-xs font-mono" style="color: var(--text-secondary);">${a.date} — <span class="text-amber-400 font-sans font-bold">${escapeHTML(a.organization)}</span></p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="package" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                `).join('');
+
+            const rows1 = [
+                { l: 'اسم رب الأسرة', v: fam.headName },
+                { l: 'رقم الهوية', v: fam.headId, m: true },
+                { l: 'تاريخ الميلاد', v: fam.headDob || '—', b: calculateExactAge(fam.headDob), m: true },
+                { l: 'رقم الجوال', v: fam.phonePrimary || '—', m: true },
+                { l: 'اسم الزوجة', v: fam.wifeName || '—' },
+                { l: 'هوية الزوجة', v: fam.wifeId || '—', m: true },
+                { l: 'ميلاد الزوجة', v: fam.wifeDob || '—', b: calculateExactAge(fam.wifeDob), m: true }
+            ];
+            document.getElementById('details-sec1-list').innerHTML = rows1.map(r => `
+                <div class="theme-card-inner rounded-2xl p-3 text-center space-y-0.5">
+                    <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">${r.l}</span>
+                    <span class="text-sm font-black block ${r.m ? 'font-mono' : ''}">${escapeHTML(String(r.v))}</span>
+                    ${r.b ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">${r.b}</span>` : ''}
+                </div>
+            `).join('');
+
+            const rows2 = [
+                { l: 'المخيم / الحي / المربع', v: fam.zone || '—' },
+                { l: 'السكن الحالي / رقم الخيمة', v: fam.currentAddress || '—' },
+                { l: 'المحافظة الأصلية', v: fam.originalGov || '—' },
+                { l: 'الحالة الصحية لرب الأسرة', v: fam.headHealth || 'سليم' }
+            ];
+            document.getElementById('details-sec2-list').innerHTML = rows2.map(r => `
+                <div class="theme-card-inner rounded-2xl p-3 text-center space-y-0.5">
+                    <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">${r.l}</span>
+                    <span class="text-sm font-black block">${escapeHTML(String(r.v))}</span>
+                </div>
+            `).join('');
+
+            const memBox = document.getElementById('members-list-container');
+            memBox.innerHTML = (fam.members || []).length === 0
+                ? `<div class="theme-card rounded-2xl p-6 text-center text-xs" style="color: var(--text-secondary);">لا يوجد أفراد مضافون بعد.</div>`
+                : (fam.members || []).map((m, idx) => `
+                    <div class="theme-card rounded-2xl p-4 flex items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-extrabold text-sm">${escapeHTML(m.fullName)} <span class="text-xs text-amber-400">(${escapeHTML(m.relation)})</span></h4>
+                            <p class="text-xs font-mono" style="color: var(--text-secondary);">هوية: ${escapeHTML(m.nationalId)} | ${calculateExactAge(m.dob)}</p>
+                        </div>
+                        <button onclick="deleteFamilyMember(${idx})" class="p-2 rounded-xl bg-rose-500/15 text-rose-400">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+            const nb = document.getElementById('needs-badge-count');
+            const cb = document.getElementById('complaints-badge-count');
+            nb.textContent = `${(fam.needs || []).length} طلبات`;
+            nb.classList.toggle('hidden', (fam.needs || []).length === 0);
+            cb.textContent = `${(fam.complaints || []).length} شكاوى`;
+            cb.classList.toggle('hidden', (fam.complaints || []).length === 0);
+
+            lucide.createIcons();
+        }
+
+        window.switchFamilyTab = function(t) {
+            ['overview', 'details', 'members'].forEach(k => {
+                document.getElementById(`ftab-panel-${k}`).classList.toggle('hidden', k !== t);
+                const btn = document.getElementById(`ftab-btn-${k}`);
+                btn.className = k === t
+                    ? 'py-2 px-2 rounded-full text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-emerald-600 text-white'
+                    : 'py-2 px-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition';
+                btn.style.color = k === t ? '' : 'var(--text-secondary)';
+            });
+            lucide.createIcons();
+        };
+
+        window.enableFamilyEditMode = function() {
+            const fam = getActiveFamily();
+            if (!fam) return;
+            document.getElementById('edit-headName').value = fam.headName || '';
+            document.getElementById('edit-headDob').value = fam.headDob || '';
+            document.getElementById('edit-phonePrimary').value = fam.phonePrimary || '';
+            document.getElementById('edit-zone').value = fam.zone || '';
+            document.getElementById('edit-wifeName').value = fam.wifeName || '';
+            document.getElementById('edit-wifeId').value = fam.wifeId || '';
+            document.getElementById('edit-wifeDob').value = fam.wifeDob || '';
+            document.getElementById('edit-currentAddress').value = fam.currentAddress || '';
+            document.getElementById('edit-originalGov').value = fam.originalGov || '';
+            document.getElementById('edit-headHealth').value = fam.headHealth || 'سليم';
+
+            document.getElementById('details-view-mode').classList.add('hidden');
+            document.getElementById('details-edit-form').classList.remove('hidden');
+        };
+
+        window.cancelFamilyEditMode = function() {
+            document.getElementById('details-edit-form').classList.add('hidden');
+            document.getElementById('details-view-mode').classList.remove('hidden');
+        };
+
+        window.saveFamilyDetails = async function(e) {
+            e.preventDefault();
+            if (!activeFamilyUid) return;
+            const upd = {
+                headName: document.getElementById('edit-headName').value.trim(),
+                headDob: document.getElementById('edit-headDob').value,
+                phonePrimary: document.getElementById('edit-phonePrimary').value.trim(),
+                zone: document.getElementById('edit-zone').value,
+                wifeName: document.getElementById('edit-wifeName').value.trim(),
+                wifeId: document.getElementById('edit-wifeId').value.trim(),
+                wifeDob: document.getElementById('edit-wifeDob').value,
+                currentAddress: document.getElementById('edit-currentAddress').value.trim(),
+                originalGov: document.getElementById('edit-originalGov').value.trim(),
+                headHealth: document.getElementById('edit-headHealth').value
+            };
+            await updateDoc(doc(db, 'families', activeFamilyUid), upd);
+            cancelFamilyEditMode();
+            showToast('تم حفظ التعديلات في السحابة');
+        };
+
+        window.openMemberModal = function() {
+            openModal('member-modal');
+        };
+
+        window.handleSaveMember = async function(e) {
+            e.preventDefault();
+            const fam = getActiveFamily();
+            if (!fam || !activeFamilyUid) return;
+            const mem = {
+                fullName: document.getElementById('mem-fullName').value.trim(),
+                nationalId: document.getElementById('mem-nationalId').value.trim(),
+                relation: document.getElementById('mem-relation').value,
+                dob: document.getElementById('mem-dob').value,
+                gender: document.getElementById('mem-gender').value,
+                health: document.getElementById('mem-health').value
+            };
+            const list = [...(fam.members || []), mem];
+            await updateDoc(doc(db, 'families', activeFamilyUid), { members: list });
+            e.target.reset();
+            closeModal('member-modal');
+            showToast('تمت إضافة الفرد بنجاح');
+        };
+
+        window.deleteFamilyMember = async function(idx) {
+            const fam = getActiveFamily();
+            if (!fam || !activeFamilyUid) return;
+            const list = (fam.members || []).filter((_, i) => i !== idx);
+            await updateDoc(doc(db, 'families', activeFamilyUid), { members: list });
+            showToast('تم حذف الفرد');
+        };
+
+        // الاحتياجات والشكاوى للعائلة
+        function renderNeedChoices() {
+            const grid = document.getElementById('need-types-grid');
+            grid.innerHTML = NEED_TYPES.map(t => `
+                <button type="button" onclick="toggleNeedChoice('${t}', this)" class="px-3 py-1.5 rounded-xl theme-card-inner text-xs font-bold transition">${t}</button>
+            `).join('');
+        }
+
+        window.toggleNeedChoice = function(type, btn) {
+            const max = siteConfig.maxNeedsLimit || 5;
+            if (selectedNeedTypes.includes(type)) {
+                selectedNeedTypes = selectedNeedTypes.filter(x => x !== type);
+                btn.className = 'px-3 py-1.5 rounded-xl theme-card-inner text-xs font-bold transition';
+            } else {
+                if (selectedNeedTypes.length >= max) {
+                    showToast(`الحد الأقصى المسموح به من الإدارة هو ${max} خيارات`, 'error');
+                    return;
+                }
+                selectedNeedTypes.push(type);
+                btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs transition';
+            }
+            document.getElementById('need-types-counter').textContent = `تم اختيار (${selectedNeedTypes.length} / ${max}) وفق قواعد الإدارة`;
+        };
+
+        window.selectNeedPriority = function(val, btn) {
+            selectedNeedPriority = val;
+            document.querySelectorAll('.need-prio-btn').forEach(b => b.className = 'need-prio-btn py-2 rounded-xl theme-card-inner text-xs font-bold');
+            btn.className = 'need-prio-btn py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs';
+        };
+
+        window.openNeedsModal = function() {
+            selectedNeedTypes = [];
+            renderNeedChoices();
+            document.getElementById('need-types-counter').textContent = `الحد الأقصى المسموح به: ${siteConfig.maxNeedsLimit || 5} خيارات`;
+            const fam = getActiveFamily();
+            const myNeeds = fam?.needs || [];
+            document.getElementById('family-previous-needs').innerHTML = myNeeds.map(n => `
+                <div class="theme-card-inner rounded-xl p-2.5 text-xs">
+                    <div class="flex justify-between font-bold text-amber-400">
+                        <span>${(n.types || []).join('، ')}</span>
+                        <span>${escapeHTML(n.status)}</span>
+                    </div>
+                    ${n.adminReply ? `<p class="text-emerald-400 mt-1">رد المدير: ${escapeHTML(n.adminReply)}</p>` : ''}
+                </div>
+            `).join('');
+            openModal('needs-modal');
+        };
+
+        window.handleNeedsSubmit = async function(e) {
+            e.preventDefault();
+            if (selectedNeedTypes.length === 0) {
+                showToast('اختر نوع احتياج واحد على الأقل', 'error');
+                return;
+            }
+            const fam = getActiveFamily();
+            const item = {
+                types: selectedNeedTypes,
+                priority: selectedNeedPriority,
+                notes: document.getElementById('need-notes').value.trim(),
+                status: 'قيد الدراسة',
+                adminReply: '',
+                createdAt: Date.now()
+            };
+            await updateDoc(doc(db, 'families', activeFamilyUid), { needs: [item, ...(fam.needs || [])] });
+            closeModal('needs-modal');
+            showToast('تم إرسال طلب الاحتياج للإدارة');
+        };
+
+        window.openComplaintsModal = function() {
+            const fam = getActiveFamily();
+            const myComps = fam?.complaints || [];
+            document.getElementById('family-previous-complaints').innerHTML = myComps.map(c => `
+                <div class="theme-card-inner rounded-xl p-2.5 text-xs">
+                    <p class="font-bold text-orange-400">${escapeHTML(c.type)}</p>
+                    <p style="color: var(--text-secondary);">${escapeHTML(c.details)}</p>
+                    ${c.adminReply ? `<p class="text-emerald-400 font-bold mt-1">رد المدير العام: ${escapeHTML(c.adminReply)}</p>` : ''}
+                </div>
+            `).join('');
+            openModal('complaints-modal');
+        };
+
+        window.handleComplaintSubmit = async function(e) {
+            e.preventDefault();
+            const fam = getActiveFamily();
+            const item = {
+                type: document.getElementById('comp-type').value,
+                details: document.getElementById('comp-details').value.trim(),
+                adminReply: '',
+                createdAt: Date.now()
+            };
+            await updateDoc(doc(db, 'families', activeFamilyUid), { complaints: [item, ...(fam.complaints || [])] });
+            e.target.reset();
+            closeModal('complaints-modal');
+            showToast('تم إرسال الشكوى بنجاح');
+        };
+
+        // تغيير كلمة المرور في Firebase Authentication
+        window.validatePasswordLive = function(pwd) {
+            const checks = {
+                'rule-len': pwd.length >= 8,
+                'rule-upper': /[A-Z]/.test(pwd),
+                'rule-lower': /[a-z]/.test(pwd),
+                'rule-digit': /[0-9]/.test(pwd),
+                'rule-symbol': /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pwd)
+            };
+            Object.entries(checks).forEach(([id, ok]) => {
+                document.getElementById(id).className = ok ? 'text-emerald-400 font-bold' : 'text-rose-400';
+            });
+            return Object.values(checks).every(Boolean);
+        };
+
+        window.suggestStrongPassword = function() {
+            const gen = 'Camp@' + Math.floor(1000 + Math.random() * 9000) + 'Az';
+            document.getElementById('new-password-input').value = gen;
+            document.getElementById('confirm-password-input').value = gen;
+            validatePasswordLive(gen);
+        };
+
+        window.handleChangePassword = async function(e) {
+            e.preventDefault();
+            const p1 = document.getElementById('new-password-input').value;
+            const p2 = document.getElementById('confirm-password-input').value;
+            if (!validatePasswordLive(p1) || p1 !== p2) {
+                showToast('تأكد من قوة وتطابق كلمة المرور', 'error');
+                return;
+            }
+            try {
+                await updatePassword(auth.currentUser, p1);
+                closeModal('password-modal');
+                showToast('تم تحديث كلمة المرور في السحابة بنجاح');
+            } catch (err) {
+                showToast(handleFirebaseError(err), 'error');
+            }
+        };
+
+        // =========================================================
+        // 8. أدوات مساعدة عامة
+        // =========================================================
+        window.toggleTheme = function() {
+            document.documentElement.classList.toggle('dark');
+            lucide.createIcons();
+        };
+
+        window.openModal = function(id) {
+            document.getElementById(id).classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        window.togglePasswordVisibility = function(id, btn) {
+            const inp = document.getElementById(id);
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            btn.innerHTML = `<i data-lucide="${show ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        };
+
+        window.copyFamilyCode = function() {
+            const code = document.getElementById('fam-badge-code').textContent;
+            const t = document.createElement('textarea');
+            t.value = code;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand('copy');
+            document.body.removeChild(t);
+            showToast(`تم نسخ الكود: ${code}`);
+        };
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            const ic = document.getElementById('toast-icon');
+            ic.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle-2');
+            ic.className = type === 'error' ? 'w-4 h-4 text-rose-400 shrink-0' : 'w-4 h-4 text-emerald-400 shrink-0';
+            lucide.createIcons();
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 3500);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // بدء التشغيل
+        renderNeedChoices();
+        initGlobalSettingsListener();
+    </script>
+</body>
+</html>
